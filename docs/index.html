@@ -68,9 +68,9 @@
 </head>
 <body>
 <nav><div class="in">
-  <a href="#open">Open</a><a href="#start">First steps</a><a href="#install">Installing</a><a href="#how">How it works</a>
+  <a href="#open">Open</a><a href="#start">First steps</a><a href="#install">Installing</a><a href="#calibrate">Calibrating</a><a href="#how">How it works</a>
   <a href="#easy">Easy buttons</a><a href="#auto">Run by itself</a><a href="#yours">Your looks</a><a href="#phone">Phone</a><a href="#app">The app</a>
-  <a href="#settings">All settings</a><a href="#help">Help</a><a href="#license">License</a>
+  <a href="#advanced">Advanced tips</a><a href="#settings">All settings</a><a href="#help">Help</a><a href="#license">License</a>
 </div></nav>
 <header>
   <h1>Runelight</h1>
@@ -102,7 +102,7 @@
 <section id="start">
   <h2>First steps</h2>
   <ol class="steps">
-    <li><b>Give it sound.</b> Play music (Spotify, YouTube, anything): Runelight always hears what the PC plays, straight away (the top of the <b>Audio Reactivity</b> folder says <b>🔊 Listening to: System audio</b>). No music handy? Tick <b>Audio Reactivity → Testing → Test kick</b> for a built-in drum beat, and untick it to go back.</li>
+    <li><b>Give it sound.</b> Play music (Spotify, YouTube, anything): Runelight always hears what the PC plays, straight away. No music handy? Tick <b>Audio Reactivity → Testing → Test kick</b> for a built-in drum beat, and untick it to go back.</li>
     <li><b>Pick a look.</b> In <b>Presets</b> (top right), choose a preset and press <b>▶ Load selected</b>. It glides into the new look.</li>
     <li><b>Let it run.</b> Turn on <b>Auto-cycle</b> to move through presets by itself, or press <b>🎲 Rando</b> for a surprise. Love what you see? Press <b>📸 Save what's playing</b> (or <kbd>Ctrl</kbd>+<kbd>S</kbd>) and it's saved as a preset on the spot.</li>
     <li><b>Go big.</b> Press <kbd>F</kbd> for fullscreen (the panels hide). <kbd>H</kbd> hides or shows the panels any time.</li>
@@ -115,9 +115,28 @@
     <li>Download <b>Runelight-Setup-<i>version</i>.exe</b> (from the GitHub project's <b>Releases</b> page, or from whoever sent it to you).</li>
     <li>Double-click it and follow the steps. It installs Runelight for your Windows user (no admin needed) and puts <b>Runelight</b> on the desktop and in the Start menu.</li>
   </ol>
-  <p><b>Updating:</b> Runelight tells you when a new version is out (see <b>Check for updates at start</b> under Settings → System). On Windows, press <b>Update now</b>: it downloads the new Setup, opens it and closes Runelight. On a Mac, <b>Download page</b> opens the page with the new version. Or run a newer Setup yourself, the same way as the first time. Your settings, presets, palettes and playlists are all kept. One exception: a built-in playlist (Sparkle Dancing, Wow Me, Monochrome Madness) that the new version changed replaces your playlist of the same name, so playlist changes made on one PC reach the others. Built-in playlists the new version didn't change keep your edits.</p>
+  <p><b>What you need:</b> Windows 10 or 11 (64-bit), or a Mac. A <b>dedicated graphics card</b> (NVIDIA or AMD, as in most gaming laptops and desktops) is strongly recommended for the best performance: smooth movement and the heavier presets at full sharpness. You don't need a high-end computer, though: a mid-range one with a dedicated graphics card (for example a laptop with an NVIDIA RTX 3060) runs the built-in presets smoothly, even at 4K. On a computer without one, lower <b>Display → Resolution</b> (see <a href="#help">Troubleshooting → It stutters</a>).</p>
+  <p><b>Updating:</b> Runelight tells you when a new version is out (see <b>Check for updates at start</b> under Settings → System). On Windows, press <b>Update now</b>: it downloads the new Setup, opens it and closes Runelight. On a Mac, <b>Download page</b> opens the page with the new version. Or run a newer Setup yourself, the same way as the first time. Your settings, presets, palettes and playlists are all kept. One exception: a built-in playlist (Wow Me, Monochrome Madness) that the new version changed replaces your playlist of the same name, so playlist changes made on one PC reach the others. Built-in playlists the new version didn't change keep your edits.</p>
   <p class="note">Windows may say the app is from an unknown publisher (it isn't signed). Click <b>More info → Run anyway</b>. The first time you use the phone remote, Windows may ask whether Runelight may use the network: allow <b>Private networks</b>.</p>
   <p><b>Moving to another PC:</b> install Runelight there, then bring your own things along with <b>Export</b> / <b>Import</b> (Presets → Files: <b>Export selected to file</b>, <b>Export current settings</b>; Palettes: <b>Export my palettes to file</b>), or ask Claude to bake them in so every new install has them.</p>
+</section>
+
+<section id="calibrate">
+  <h2>Calibrating: sound and picture in sync</h2>
+  <p class="lead">Optional, but recommended once for every setup. It makes the flashes land exactly on the kick drum you hear.</p>
+  <p>Every setup adds its own small delay between the sound and the picture: projectors and TVs take time to show a picture, and receivers and Bluetooth speakers take time to play the sound. <b>Audio Reactivity → Beat → Timing</b> shifts Runelight's beats earlier or later to cancel that delay. Each computer remembers its own Timing, and presets never change it.</p>
+  <p><b>Before you start:</b> use the real setup: the screen or projector, its picture mode, and the speakers you'll use for the show. Set <b>Audio Reactivity → Beat → Mode</b> to the mode you'll use, because Timing differs a little between modes.</p>
+  <ol class="steps">
+    <li>Set <b>Audio Reactivity → Beat → Timing</b> to <b>0</b>.</li>
+    <li>Play a song with a clear, steady kick drum, <b>or</b> tick <b>Audio Reactivity → Testing → Test kick</b> for Runelight's built-in drum beat (it plays through the speakers).</li>
+    <li>Tick <b>Audio Reactivity → Testing → Beat test flash</b>: a big ring flashes on every beat (it shows in fullscreen too). Wait about 15 seconds, so Runelight locks onto the beat.</li>
+    <li>Watch from where you or the audience will be. If the flash comes <b>after</b> the kick you hear, move Timing more negative. If it comes <b>before</b>, move it more positive.</li>
+    <li>Change it 10 to 20 ms at a time, and wait a few beats after each change. <b>Stop at the first place where flash and kick match</b>: going on can line the flash up with the wrong beat.</li>
+    <li>Try two or three other songs, and choose a value that suits them all (songs differ by a few tens of milliseconds).</li>
+    <li>Untick <b>Beat test flash</b> (and <b>Test kick</b>) before the show.</li>
+  </ol>
+  <p class="note"><b>Test kick or a song?</b> The test kick is handy for getting close, but Runelight hears it directly, while music reaches it through the computer's sound system, which adds a small delay of its own. So the best Timing for music can be a few tens of milliseconds different: always finish with step 6 on real songs.</p>
+  <p class="note">Calibrate again when you change the screen, its picture mode, the speakers or the receiver.</p>
 </section>
 
 <section id="how">
@@ -306,6 +325,47 @@
     <li>While a program covers a whole screen (a game, a fullscreen video), the wallpaper rests and leaves the graphics card to it.</li>
     <li>Runelight remembers the mode: with <b>Start when you log in</b> on, it comes back as the wallpaper.</li>
     <li>Don't run Wallpaper Engine at the same time: both draw on the same layer (Runelight warns you if it's running).</li>
+  </ul>
+</section>
+
+<section id="advanced">
+  <h2>Advanced tips</h2>
+
+  <h3>The order effects run in</h3>
+  <p>Every effect has an <b>Applies to</b> setting: <b>All layers</b>, or one pattern layer. They don't all happen at the same moment:</p>
+  <ol class="steps">
+    <li><b>Effects set to one layer</b> run first, on that layer alone, before it joins the others.</li>
+    <li>Then all the layers are combined into one picture, and the <b>All layers</b> effects run on that whole picture.</li>
+    <li>The <b>Shadows</b> are drawn last, on top, so the effects never blur or bend them.</li>
+  </ol>
+  <p>Within each group the order is always the same: Echo, Tracers, Color cycling, Loudness color, Shatter, Lensing, Kick shockwave, Bloom, Beat fade, Hotspot guard, then <b>Kaleidoscope and Mirror last</b>, so everything the other effects do comes out symmetric.</p>
+  <p>This can make a big difference. Two examples:</p>
+  <ul class="tips">
+    <li><b>Bloom on Mandala</b> + <b>Shatter on All layers</b>: the Mandala glows first, and then the glow is broken into pieces with everything else. With both on All layers, Shatter comes before Bloom, so the pieces themselves glow, edges included.</li>
+    <li><b>Kaleidoscope on Orbits</b> + <b>Tracers on All layers</b>: only the orbits are folded into a kaleidoscope, and then every layer leaves trails. With both on All layers, the trails are folded too. And because a one-layer effect runs before every All-layers effect, giving the Kaleidoscope just one layer is the way to have something happen <i>after</i> it.</li>
+  </ul>
+  <p class="note">Each layer with effects of its own takes a little more graphics work. If the picture stutters, try fewer one-layer effects.</p>
+
+  <h3>Accent the "1": the first beat of each bar</h3>
+  <p><b>Audio Reactivity → Beat → Accent the "1"</b> makes the first beat of every bar hit harder and beats 2, 3 and 4 softer. Every beat reaction follows it: each layer's <b>Beat → punch</b>, Bloom's beat glow and the rest. The picture then feels phrased like the music, instead of every beat hitting the same.</p>
+  <ul class="tips">
+    <li><b>How it finds the "1":</b> Runelight's beat model listens for where each bar starts. It knows after about 12 to 40 seconds of a song; until then, and again after 2 seconds of silence, all beats hit the same.</li>
+    <li><b>How strong:</b> at <b>0.5</b> (the default) the "1" hits 1.25 times as hard as normal and the other beats 0.75 times. At <b>1</b> the "1" hits three times as hard as the other beats. <b>0</b> switches it off: all beats the same.</li>
+    <li><b>See it working:</b> with <b>Testing → Beat test flash</b> on, the ring turns bigger and gold on each "1". If the gold ring lands where you feel the bar start, it has found the right beat.</li>
+    <li><b>Made for 4/4 music:</b> it always counts four beats to a bar, as in nearly all dance music. Music in other time signatures (a waltz in 3/4, 6/8, 7/8, or songs that switch meter) doesn't fit that count, so the accent can land on the wrong beats or wander. For music like that, set it to <b>0</b>.</li>
+    <li>While it's above 0, the beat model keeps running in the background, which uses a little processor time.</li>
+  </ul>
+
+  <h3>More tips</h3>
+  <ul class="tips">
+    <li><b>How layers mix:</b> each layer's <b>Blend</b> decides how it combines with the layers below. <em>Add (glow)</em> makes overlaps brighter; <em>Screen</em> is softer; <em>Lighten</em> keeps whichever is brighter, so overlaps never blow out; <em>Normal</em> covers what's underneath.</li>
+    <li><b>Too bright where layers overlap?</b> <b>Hotspot guard</b> caps the brightness so overlaps stay colorful instead of turning white. It's a setup setting, so it works on every preset.</li>
+    <li><b>Save a moment, even mid-transition:</b> <b>📸 Save what's playing</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) saves exactly what's on screen. If two palettes are melting into each other, the mix is saved as a new palette too.</li>
+    <li><b>Same colors for a whole set:</b> <b>🔒 Keep current colors</b> keeps the palettes on screen while presets change. To let each preset bring its own colors in auto-cycle, tick <b>Auto-cycle → Use playlist's colors</b>.</li>
+    <li><b>Leave out presets that clash:</b> untick them in <b>Auto-cycle → Presets used</b>. Auto-cycle and Next preset then skip them.</li>
+    <li><b>Find any setting fast:</b> type in <b>Search settings…</b> at the top of the panel; it searches every folder, folded or not.</li>
+    <li><b>Run the show from your phone:</b> once Runelight is fullscreen on the projector, the <b>📱 Phone remote</b> changes presets, runs the Easy buttons and adjusts settings without touching the computer.</li>
+    <li><b>Move your whole setup:</b> <b>Presets → Files</b> exports your presets, and its <b>Export current settings</b> saves every setting to a file, so a second computer can match the first. Calibrate Timing on each computer, though: every setup's delay is different.</li>
   </ul>
 </section>
 
@@ -588,15 +648,11 @@ together: for example, a new preset every 64 beats with Drift wandering around e
 </tr>
 <tr>
 <td><strong>Accent the "1"</strong></td>
-<td>Makes the beat hit harder on the first beat of each bar and softer on beats 2–4: every layer's Beat → punch and the other beat reactions. 0.5 on a fresh start (the "1" hits 1.25× as hard as before, beats 2–4 0.75×); at 1 the "1" hits three times as hard as the other beats; 0 = all beats the same. It uses the bar position (known about 12–40 seconds into a song); until then all beats stay the same. While it's above 0, the bar model keeps running.</td>
+<td>Makes the beat hit harder on the first beat of each bar and softer on beats 2–4: every layer's Beat → punch and the other beat reactions. 0.5 on a fresh start (the "1" hits 1.25× as hard as before, beats 2–4 0.75×); at 1 the "1" hits three times as hard as the other beats; 0 = all beats the same. It uses the bar position (known about 12–40 seconds into a song); until then all beats stay the same. It counts four beats to a bar, so it suits 4/4 music; for other time signatures set it to 0 (see <a href="#advanced">Advanced tips</a>). While it's above 0, the bar model keeps running.</td>
 </tr>
 <tr>
 <td><strong>Timing (ms)</strong></td>
-<td>Shifts beats earlier (negative) or later (positive). If the flash feels late compared to what you hear, move it more negative (e.g. −150); if early, toward 0 or positive. 0 on a fresh start (Reset); updating Runelight keeps the value you had. Each computer keeps its own value, so calibrate on the real setup (the <em>Beat test flash</em> below helps): projectors often need more negative, Bluetooth speakers less. It goes from −400 to +200.</td>
-</tr>
-<tr>
-<td><strong>🎬 Set Timing from a video…</strong></td>
-<td>Measures Timing for you from a phone video. Get your phone ready to film the screen from where you will watch (an ordinary video, not slow motion; 60 frames a second if the phone offers it; it has to hear the speakers), then press <b>▶ Start the test</b>: Runelight plays a drum beat through the speakers and, once it has found the beat (a few seconds; about 12 with Mode set to <em>Steady + beat model</em>), shows nothing but a flashing ring on black for 20 seconds. Film that, holding the phone still (any key or a click ends it early). It needs Runelight in a window, so turn off <em>Wallpaper mode</em> first. Copy the video to the computer and press <b>Choose the video…</b>: Runelight finds the flashes in the picture and the kicks in the sound, tells you how far apart they are, and offers the Timing that puts the flash on the kick. Reading the video takes as long as the video is. <em>Timing while you filmed</em> is filled in for you; change it only if the video was filmed at another Timing. To use your own music instead (open <em>With your own music instead</em>): play something with a steady kick, tick <em>Beat test flash</em>, and film 10 to 20 seconds. Good to about 15 ms. Timing differs a little between Mode <em>Steady</em> and <em>Steady + beat model</em> (the model's beats come a few tens of milliseconds later), so measure in the mode you will use. Slow-motion videos are turned away: phones let picture and sound drift apart in them. The gap can only be told within half a beat either way (300 ms with the test's drum beat).</td>
+<td>Shifts beats earlier (negative) or later (positive). If the flash feels late compared to what you hear, move it more negative (e.g. −150); if early, toward 0 or positive. 0 on a fresh start (Reset); updating Runelight keeps the value you had. Each computer keeps its own value. It goes from −400 to +200. <b>To set it on your setup</b> (with the <em>Mode</em>, screen and speakers you will use): start at 0, play a song with a clear, steady kick, turn on <em>Testing → Beat test flash</em> and wait about 15 seconds. Look from where you will watch. If the flash comes after the kick you hear, move Timing more negative; if it comes before, more positive. Change it 10 to 20 ms at a time, wait for a few beats after each change, and stop at the first place where they match: going on can line the flash up with the wrong beat. Then try two or three other songs and choose a value that suits them all (songs differ by a few tens of milliseconds). Set it again if you change the screen, its picture mode or the speakers.</td>
 </tr>
 <tr>
 <td><strong>Kick sensitivity</strong></td>
@@ -616,7 +672,7 @@ together: for example, a new preset every 64 beats with Drift wandering around e
 </tr>
 <tr>
 <td><strong>Beat test flash (for Timing)</strong></td>
-<td>A big bright ring at the pattern center that flashes on every beat, for setting <em>Timing</em> (above) on the real setup (projector, receiver, speakers): judge it from where the audience sits, or film it with your phone and step through the video frame by frame (each frame at 30 fps is 33 ms) to see how far the flash is before or after the thump. On the first beat of each bar (once the bar position is known) the ring is bigger and gold. Also shows in fullscreen. Switch it off for the show.</td>
+<td>A big bright ring at the pattern center that flashes on every beat, for setting <em>Timing</em> (above) on the real setup (projector, receiver, speakers): judge it from where the audience sits. The steps are under <em>Timing</em> above. On the first beat of each bar (once the bar position is known) the ring is bigger and gold. Also shows in fullscreen. Switch it off for the show.</td>
 </tr>
 </tbody>
 </table></details>
@@ -2584,9 +2640,9 @@ stronger ripples. It comes right after Lensing.</p>
 </section>
 <section id="help">
   <h2>Troubleshooting</h2>
-  <details><summary>It doesn't react to the music</summary><p>Check music is playing, <b>Audio Reactivity → Testing → Test kick</b> is unticked, and the top of the <b>Audio Reactivity</b> folder says <b>🔊 Listening to: System audio</b>. Runelight hears what plays on the PC's default sound output, so if the music plays somewhere else (another sound device), make that one the default in Windows' sound settings. Turn on <b>Audio Reactivity → Testing → Show audio meter</b> to see the levels and a dot flashing on each beat.</p><p>When Runelight can't hear the computer's sound at all, a red bar at the top of the window says so, with a <b>Try again</b> button (the bar hides with H and in fullscreen, like the panel). If the sound stops by itself, Runelight tries again after a few seconds.</p></details>
+  <details><summary>It doesn't react to the music</summary><p>Check music is playing, <b>Audio Reactivity → Testing → Test kick</b> is unticked, and that the top of the <b>Audio Reactivity</b> folder shows no 🔊 message (it only appears when something is wrong, or while the test kick is on). Runelight hears what plays on the PC's default sound output, so if the music plays somewhere else (another sound device), make that one the default in Windows' sound settings. Turn on <b>Audio Reactivity → Testing → Show audio meter</b> to see the levels and a dot flashing on each beat.</p><p>When Runelight can't hear the computer's sound at all, a red bar at the top of the window says so, with a <b>Try again</b> button (the bar hides with H and in fullscreen, like the panel). If the sound stops by itself, Runelight tries again after a few seconds. When you switch the sound output (plug in headphones, a speaker or HDMI, or pick another device in Windows), Runelight reconnects to the new one by itself within a second or two (if you picked it in Windows' settings, within about 5 seconds).</p></details>
   <details><summary>On a Mac: “Runelight can't hear your Mac's sound”</summary><p>macOS only lets Runelight hear the sound once it's allowed. The first time Runelight opens, macOS asks whether Runelight may record <b>system audio</b>: choose <b>Allow</b>. (Runelight never needs to record your screen.) If you said no, use the bar's <b>Open System Settings</b> button: under <b>Privacy &amp; Security → Screen &amp; System Audio Recording</b>, turn on <b>Runelight</b> in the <b>System Audio Recording Only</b> list, then reopen Runelight. A refused permission sounds like perfect silence, so after 15 seconds of it an amber bar reminds you of this; it goes away as soon as any sound plays.</p></details>
-  <details><summary>The beat feels late or early</summary><p><b>Audio Reactivity → Beat → Timing</b>: more negative if the flash comes after the kick you hear, less negative if before. Give it a few seconds of music to lock on. Or let Runelight measure it from a phone video: <b>🎬 Set Timing from a video…</b> just above the slider.</p></details>
+  <details><summary>The beat feels late or early</summary><p><b>Audio Reactivity → Beat → Timing</b>: more negative if the flash comes after the kick you hear, more positive if before. Turn on <b>Testing → Beat test flash</b> to see each beat clearly, and give it about 15 seconds of music to lock on. Step by step: see <a href="#calibrate">Calibrating</a>.</p></details>
   <details><summary>The black looks hazy</summary><p>Lower <b>Bloom</b> (or raise its <b>Threshold</b>), shorten <b>Tracers</b>, lower a layer's <b>Opacity</b>, or turn on <b>Hotspot guard</b>.</p></details>
   <details><summary>It stutters</summary><p>Set <b>Display → Resolution</b> to a lower %. Turn down the heavy things first: <b>Orbits</b> (fewer particles and levels), <b>Caustics → Fine net</b>, <b>Shatter</b>, <b>Fractal zoom → Detail</b>. <b>Display → Show FPS</b> shows the frame rate.</p></details>
   <details><summary>The phone can't connect</summary><p>The phone must be on the same Wi-Fi. Press <b>📱 Phone remote</b> in Runelight and scan its QR code again: the PC's address can change, and the QR code always has the current one. The first time, allow Runelight on <b>Private networks</b> in Windows Firewall.</p></details>
