@@ -85,7 +85,7 @@
   .note b { color: var(--text); }
 
   /* Wide screens: the big Transitions card, then 3 cards, then 2 wider ones (no gap at the end). */
-  @media (min-width: 900px) { #features .cards { grid-template-columns: repeat(6, 1fr); } #features .cards > .card { grid-column: span 2; } #features .cards > .card:nth-child(5), #features .cards > .card:nth-child(6) { grid-column: span 3; } }
+  @media (min-width: 900px) { #features .cards { grid-template-columns: repeat(6, 1fr); } #features .cards > .card { grid-column: span 3; } }
   .card.star { grid-column: 1 / -1 !important; background: radial-gradient(ellipse at left top, rgba(179, 136, 255, 0.22), transparent 65%), var(--panel); padding: 24px 26px; }
   .card.star h3 { font-size: 24px; }
   .card.star p { font-size: 17.5px; color: #cfc8dc; max-width: 760px; }
@@ -150,33 +150,34 @@
   <section id="watch">
     <h2>See it in action</h2>
     <p class="lead">A small sample of what Runelight looks like. Better with music.</p>
-    <!-- To turn a still into a clip, replace its <img> with:
-         <video src="media/NAME.mp4" poster="media/NAME-small.jpg" autoplay muted loop playsinline preload="none"></video> -->
+    <!-- Each clip: 8 s at 60 fps, 1280x720, ~4 MB, recorded to the same 8-second, 120 BPM test track (kick, bass, chords, hats) so all of them hit together.
+         The page keeps every playing clip on one shared 8-second clock, so they react together. -->
     <div class="clips">
-      <figure class="clip"><img src="media/solar-flux-small.jpg" alt="Gold and pink woven lines around a glowing hexagon" loading="lazy"><figcaption>Solar Flux</figcaption></figure>
-      <figure class="clip"><img src="media/crystalline-lattice-small.jpg" alt="Stained-glass cells in purple and teal radiating from the center" loading="lazy"><figcaption>Crystalline Lattice</figcaption></figure>
-      <figure class="clip"><img src="media/aurora-streams-small.jpg" alt="Rainbow contour lines rippling outward" loading="lazy"><figcaption>Aurora Streams</figcaption></figure>
-      <figure class="clip"><img src="media/iridophores-small.jpg" alt="Red and violet rings of rune symbols around a bright core" loading="lazy"><figcaption>Iridophores</figcaption></figure>
-      <figure class="clip"><img src="media/hypno-tunnel-small.jpg" alt="A cyan and magenta spiral tunnel" loading="lazy"><figcaption>Hypno Tunnel</figcaption></figure>
-      <figure class="clip"><img src="media/celestial-small.jpg" alt="Rings of glowing dots and dashes falling into a tunnel" loading="lazy"><figcaption>Celestial</figcaption></figure>
+      <figure class="clip"><video data-src="media/clips/turnt.mp4" poster="media/clips/turnt.jpg" muted loop playsinline preload="none" aria-label="Turnt, reacting to music"></video><figcaption>Turnt</figcaption></figure>
+      <figure class="clip"><video data-src="media/clips/hybrid-vigor.mp4" poster="media/clips/hybrid-vigor.jpg" muted loop playsinline preload="none" aria-label="Hybrid Vigor, reacting to music"></video><figcaption>Hybrid Vigor</figcaption></figure>
+      <figure class="clip"><video data-src="media/clips/hype.mp4" poster="media/clips/hype.jpg" muted loop playsinline preload="none" aria-label="Hype, reacting to music"></video><figcaption>Hype</figcaption></figure>
+      <figure class="clip"><video data-src="media/clips/covergence.mp4" poster="media/clips/covergence.jpg" muted loop playsinline preload="none" aria-label="Covergence, reacting to music"></video><figcaption>Covergence</figcaption></figure>
+      <figure class="clip"><video data-src="media/clips/blinker-fluid.mp4" poster="media/clips/blinker-fluid.jpg" muted loop playsinline preload="none" aria-label="Blinker Fluid, reacting to music"></video><figcaption>Blinker Fluid</figcaption></figure>
+      <figure class="clip"><video data-src="media/clips/metatron-s-groove.mp4" poster="media/clips/metatron-s-groove.jpg" muted loop playsinline preload="none" aria-label="Metatron's Groove, reacting to music"></video><figcaption>Metatron's Groove</figcaption></figure>
+      <figure class="clip"><video data-src="media/clips/liquify.mp4" poster="media/clips/liquify.jpg" muted loop playsinline preload="none" aria-label="Liquify, reacting to music"></video><figcaption>Liquify</figcaption></figure>
+      <figure class="clip"><video data-src="media/clips/sequin-sequence.mp4" poster="media/clips/sequin-sequence.jpg" muted loop playsinline preload="none" aria-label="Sequin Sequence, reacting to music"></video><figcaption>Sequin Sequence</figcaption></figure>
+      <figure class="clip"><video data-src="media/clips/dalia.mp4" poster="media/clips/dalia.jpg" muted loop playsinline preload="none" aria-label="Dalia, reacting to music"></video><figcaption>Dalia</figcaption></figure>
+      <figure class="clip"><video data-src="media/clips/sparkle-pop.mp4" poster="media/clips/sparkle-pop.jpg" muted loop playsinline preload="none" aria-label="Sparkle Pop, reacting to music"></video><figcaption>Sparkle Pop</figcaption></figure>
+      <figure class="clip"><video data-src="media/clips/lens-flair.mp4" poster="media/clips/lens-flair.jpg" muted loop playsinline preload="none" aria-label="Lens Flair, reacting to music"></video><figcaption>Lens Flair</figcaption></figure>
+      <figure class="clip"><video data-src="media/clips/eldrich-flora.mp4" poster="media/clips/eldrich-flora.jpg" muted loop playsinline preload="none" aria-label="Eldrich Flora, reacting to music"></video><figcaption>Eldrich Flora</figcaption></figure>
     </div>
   </section>
 
   <section id="features">
     <h2>What makes it special</h2>
     <div class="cards">
-      <div class="card star" style="--c: #b388ff"><h3>Transitions like nothing else</h3><p>Looks don't just cut or crossfade. Shapes, colors and motion glide smoothly into the next look, so a whole night of changing visuals feels like one continuous piece.</p></div>
-      <div class="card" style="--c: #4fd8ff"><h3>Massive variety</h3><p>Mandalas, sacred geometry, particle orbits, tunnels, lasers, fractals and more, with effects like kaleidoscope, echo and shatter on top.</p></div>
-      <div class="card" style="--c: #ff6fae"><h3>Seriously music-reactive</h3><p>It finds the kick drum and lands the big hits right on it, while the highs and mids keep everything flowing.</p></div>
-      <div class="card" style="--c: #ffb84d"><h3>88 built-in looks</h3><p>Ready the moment you install it, from calm flowing lines to full-on laser storms. Auto-cycle and playlists move through them for you.</p></div>
-      <div class="card" style="--c: #6ee07a"><h3>Beautiful to stare at</h3><p>Crisp, bright, glowing patterns on deep black. Lovely on a laptop, mesmerizing on a big screen.</p></div>
-      <div class="card" style="--c: #6b8cff"><h3>Endlessly customizable</h3><p>Every layer and effect has its own settings, colors and palettes. Save your own looks as presets and build your own playlists.</p></div>
+      <div class="card star" style="--c: #b388ff"><h3>Insane transitions</h3><p>Looks don't just cut or crossfade. Shapes, colors and motion glide smoothly.</p></div>
+      <div class="card" style="--c: #4fd8ff"><h3>Massive variety</h3><p>88 built-in looks: mandalas, sacred geometry, particle orbits, tunnels, lasers, fractals and more, with effects like kaleidoscope, echo and shatter on top.</p></div>
+      <div class="card" style="--c: #6b8cff"><h3>Endlessly customizable</h3><p>Each layer has its own settings, colors and effects. Save your own looks as presets and build your own playlists.</p></div>
     </div>
     <div class="also">
-      <div class="card" style="--c: #ff6b5c"><h3>Hears anything</h3><p>Spotify, YouTube, a DJ app: no cables or microphone needed.</p></div>
-      <div class="card" style="--c: #ffe066"><h3>Runs the show</h3><p>One-click Easy buttons, random looks and playlists.</p></div>
       <div class="card" style="--c: #3ee0c0"><h3>Phone remote</h3><p>Change looks from across the room.</p></div>
-      <div class="card" style="--c: #d9d2ea"><h3>Offline</h3><p>No account, nothing to sign up for.</p></div>
+      <div class="card" style="--c: #ffe066"><h3>Totally free</h3><p>No account, nothing to sign up for, no catch.</p></div>
     </div>
   </section>
 
@@ -252,6 +253,34 @@ const RELEASES_PAGE = 'https://github.com/' + REPO + '/releases/latest';
 if (location.hash.length > 1 && !document.getElementById(decodeURIComponent(location.hash.slice(1)))) {
   location.replace('guide/' + location.hash);
 }
+
+// ── Clips: load when near the screen, play while visible, all on one shared clock ──
+const LOOP = 8; // seconds; every clip is 8 s = 16 beats at 120 BPM, starting on a kick
+const clipTime = () => (performance.now() / 1000) % LOOP;
+const stillOnly = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Keep a playing clip on the shared clock: small drifts are evened out by playing a little faster or
+// slower (invisible, the clips are silent); a big gap (just started, or the tab was asleep) jumps.
+function sync(video) {
+  if (video.paused || video.readyState < 2 || video.seeking) return;
+  let off = video.currentTime - clipTime();
+  if (off > LOOP / 2) off -= LOOP; else if (off < -LOOP / 2) off += LOOP;
+  if (Math.abs(off) > 0.5) { video.playbackRate = 1; video.currentTime = (clipTime() + 0.25) % LOOP; return; }
+  video.playbackRate = Math.abs(off) < 0.015 ? 1 : Math.min(1.25, Math.max(0.8, 1 - off * 1.5));
+}
+const watcher = new IntersectionObserver((entries) => {
+  for (const { target: video, isIntersecting } of entries) {
+    if (isIntersecting) {
+      if (!video.src) video.src = video.dataset.src;
+      video.addEventListener('playing', () => sync(video), { once: true });
+      video.play().catch(() => {});
+    } else video.pause();
+  }
+}, { rootMargin: '150px' });
+document.querySelectorAll('.clip video').forEach((video) => {
+  if (stillOnly) { video.controls = true; video.src = video.dataset.src; return; } // no autoplay: the visitor can press play
+  watcher.observe(video);
+});
+setInterval(() => document.querySelectorAll('.clip video').forEach(sync), 250);
 
 // ── Download buttons: the newest release's files, picked for this computer ──
 function platform() {
