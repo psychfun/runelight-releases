@@ -1,0 +1,2641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runelight Guide</title>
+<style>
+  :root {
+    --bg: #07060b; --panel: #13111b; --panel2: #1b1826; --line: #2b2638; --text: #ece8f4; --dim: #a39cb4;
+    --accent: #b388ff; --c1: #6ee07a; --c2: #4fd8ff; --c3: #ffb84d; --c4: #ff6fae; --c5: #b388ff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--c2); }
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(7, 6, 11, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .in { max-width: 980px; margin: 0 auto; padding: 10px 16px; display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; }
+  nav a { color: var(--dim); text-decoration: none; padding: 6px 12px; border-radius: 20px; font-size: 15px; }
+  nav a:hover { color: var(--text); background: var(--panel2); }
+  header { text-align: center; padding: 56px 16px 28px; background: radial-gradient(ellipse at center top, rgba(179, 136, 255, 0.22), transparent 60%); }
+  header h1 { font-size: 48px; margin: 0; letter-spacing: 0.02em; background: linear-gradient(90deg, var(--c2), var(--accent), var(--c4)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  header p { color: var(--dim); max-width: 640px; margin: 10px auto 0; font-size: 19px; }
+  main { max-width: 980px; margin: 0 auto; padding: 0 16px 80px; }
+  section { margin-top: 48px; }
+  h2 { font-size: 30px; margin: 0 0 12px; }
+  h3 { font-size: 20px; margin: 22px 0 6px; }
+  .lead { font-size: 19px; color: var(--dim); margin-top: 0; }
+  .note { background: var(--panel); border-left: 4px solid var(--c3); padding: 10px 14px; border-radius: 8px; color: var(--dim); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 14px; padding: 18px; }
+  .card .icon { font-size: 30px; }
+  .card h3 { margin-top: 6px; color: var(--c); }
+  .c1 { --c: var(--c1); } .c2 { --c: var(--c2); } .c3 { --c: var(--c3); }
+  .steps { padding-left: 0; list-style: none; counter-reset: s; }
+  .steps > li { counter-increment: s; position: relative; padding: 12px 14px 12px 56px; margin: 10px 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #000; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .steps ul { margin: 6px 0 0; }
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 22px 0; }
+  .flow .step { flex: 1 1 140px; background: var(--panel); border: 1px solid var(--line); border-bottom: 4px solid var(--c); border-radius: 12px; padding: 12px; text-align: center; }
+  .flow .step b { display: block; color: var(--c); font-size: 18px; }
+  .flow .step span { color: var(--dim); font-size: 14px; }
+  .flow .arrow { align-self: center; color: var(--dim); font-size: 22px; }
+  .s1 { --c: var(--c4); } .s2 { --c: var(--c1); } .s3 { --c: var(--c5); } .s4 { --c: var(--dim); } .s5 { --c: var(--c2); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4px 24px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .grid3 > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px 10px; }
+  .tips { padding-left: 20px; } .tips li { margin: 6px 0; }
+  .easy { list-style: none; padding: 0; margin: 8px 0 0; font-size: 15.5px; }
+  .easy li { display: grid; grid-template-columns: 92px 1fr; gap: 8px; padding: 5px 0; border-top: 1px solid var(--line); }
+  .easy li > b:first-child { color: var(--dim); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--dim); font-weight: 600; }
+  code, kbd { font-family: Consolas, monospace; font-size: 0.9em; background: var(--panel2); padding: 1px 6px; border-radius: 5px; }
+  kbd { border: 1px solid var(--line); }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin: 8px 0; }
+  details > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; list-style: none; }
+  details > summary::before { content: "▸"; display: inline-block; width: 18px; color: var(--accent); transition: transform 0.15s; }
+  details[open] > summary::before { transform: rotate(90deg); }
+  details > :not(summary) { margin-left: 16px; margin-right: 16px; }
+  details > p:last-child, details > table:last-child, details > ul:last-child { margin-bottom: 14px; }
+  .refgroup { margin-top: 30px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; font-size: 15px; }
+  .refnote { color: var(--dim); }
+  .refsub { margin-top: 16px; margin-bottom: 0; color: var(--accent); font-weight: 600; }
+  footer { text-align: center; color: var(--dim); font-size: 14px; padding: 30px 16px; border-top: 1px solid var(--line); }
+  @media (max-width: 600px) { header h1 { font-size: 36px; } body { font-size: 16px; } .flow .arrow { display: none; } }
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a href="#open">Open</a><a href="#start">First steps</a><a href="#install">Installing</a><a href="#how">How it works</a>
+  <a href="#easy">Easy buttons</a><a href="#auto">Run by itself</a><a href="#yours">Your looks</a><a href="#phone">Phone</a><a href="#app">The app</a>
+  <a href="#settings">All settings</a><a href="#help">Help</a><a href="#license">License</a>
+</div></nav>
+<header>
+  <h1>Runelight</h1>
+  <p>Music-reactive geometric light: mandalas, sacred geometry, orbits, tunnels, lasers and more, glowing on black and moving with the beat.</p>
+</header>
+<main>
+<section id="open">
+  <h2>Open Runelight</h2>
+  <p class="lead">Double-click <b>Runelight</b> on your desktop (or in the Start menu). Play music: it reacts straight away.</p>
+  <div class="cards">
+    <div class="card c1">
+      <div class="icon">✨</div>
+      <h3>Hears everything</h3>
+      <p>Runelight listens to everything your PC plays (Spotify, YouTube, anything) by itself. No sharing window, no permission to give.</p>
+    </div>
+    <div class="card c2">
+      <div class="icon">🖥️</div>
+      <h3>Window or fullscreen</h3>
+      <p>It opens in a window. Press <kbd>F</kbd> for fullscreen, and again (or <kbd>Esc</kbd>) to go back. With a projector connected as a second screen, <b>Display → Fullscreen (F) on</b> chooses where the picture goes.</p>
+    </div>
+    <div class="card c3">
+      <div class="icon">📱</div>
+      <h3>From your phone</h3>
+      <p>Press <b>📱 Phone remote</b> (at the top of the panel) and scan the QR code with your phone's camera.</p>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <h2>First steps</h2>
+  <ol class="steps">
+    <li><b>Give it sound.</b> Play music (Spotify, YouTube, anything): Runelight always hears what the PC plays, straight away (the top of the <b>Audio Reactivity</b> folder says <b>🔊 Listening to: System audio</b>). No music handy? Tick <b>Audio Reactivity → Testing → Test kick</b> for a built-in drum beat, and untick it to go back.</li>
+    <li><b>Pick a look.</b> In <b>Presets</b> (top right), choose a preset and press <b>▶ Load selected</b>. It glides into the new look.</li>
+    <li><b>Let it run.</b> Turn on <b>Auto-cycle</b> to move through presets by itself, or press <b>🎲 Rando</b> for a surprise. Love what you see? Press <b>📸 Save what's playing</b> (or <kbd>Ctrl</kbd>+<kbd>S</kbd>) and it's saved as a preset on the spot.</li>
+    <li><b>Go big.</b> Press <kbd>F</kbd> for fullscreen (the panels hide). <kbd>H</kbd> hides or shows the panels any time.</li>
+  </ol>
+</section>
+
+<section id="install">
+  <h2>Installing</h2>
+  <ol class="steps">
+    <li>Download <b>Runelight-Setup-<i>version</i>.exe</b> (from the GitHub project's <b>Releases</b> page, or from whoever sent it to you).</li>
+    <li>Double-click it and follow the steps. It installs Runelight for your Windows user (no admin needed) and puts <b>Runelight</b> on the desktop and in the Start menu.</li>
+  </ol>
+  <p><b>Updating:</b> Runelight tells you when a new version is out (see <b>Check for updates at start</b> under Settings → System). On Windows, press <b>Update now</b>: it downloads the new Setup, opens it and closes Runelight. On a Mac, <b>Download page</b> opens the page with the new version. Or run a newer Setup yourself, the same way as the first time. Your settings, presets, palettes and playlists are all kept. One exception: a built-in playlist (Sparkle Dancing, Wow Me, Monochrome Madness) that the new version changed replaces your playlist of the same name, so playlist changes made on one PC reach the others. Built-in playlists the new version didn't change keep your edits.</p>
+  <p class="note">Windows may say the app is from an unknown publisher (it isn't signed). Click <b>More info → Run anyway</b>. The first time you use the phone remote, Windows may ask whether Runelight may use the network: allow <b>Private networks</b>.</p>
+  <p><b>Moving to another PC:</b> install Runelight there, then bring your own things along with <b>Export</b> / <b>Import</b> (Presets → Files: <b>Export selected to file</b>, <b>Export current settings</b>; Palettes: <b>Export my palettes to file</b>), or ask Claude to bake them in so every new install has them.</p>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <p class="lead">Runelight listens to the music, finds the beat, and draws bright geometric light on black, radiating from the center of the screen.</p>
+
+  <div class="flow">
+    <div class="step s1"><b>🎵 Sound</b><span>bass · mids · highs · beat</span></div>
+    <div class="arrow">→</div>
+    <div class="step s2"><b>🌸 Layers</b><span>the patterns, stacked</span></div>
+    <div class="arrow">→</div>
+    <div class="step s3"><b>🪄 Effects</b><span>mirror, trails, glow…</span></div>
+    <div class="arrow">→</div>
+    <div class="step s4"><b>🌑 Shadows</b><span>crisp black cut-outs</span></div>
+    <div class="arrow">→</div>
+    <div class="step s5"><b>🖥️ Screen</b><span>60+ times a second</span></div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>🎵 The music</h3>
+      <p>Runelight splits the sound into <b>bass</b>, <b>mids</b> and <b>highs</b>, and listens for the kick drum to find the <b>beat</b>. After a few seconds it locks onto the tempo and keeps time. Beats make things hit, bass makes them glow, mids add movement, highs add sparkle. When the music stops, everything keeps drifting gently; nothing freezes.</p>
+    </div>
+    <div>
+      <h3>🌸 Layers</h3>
+      <p>Each <b>layer</b> draws one kind of pattern: Mandala, Sacred geometry, Orbits, Tunnel, Laser rays, Flow lines, Fractal zoom, Caustics, Rune ribbons. Turn on several and they stack, mixing their light.</p>
+    </div>
+    <div>
+      <h3>🪄 Effects</h3>
+      <p><b>Effects</b> reshape the finished picture: fold it into a kaleidoscope, mirror it, leave trails, shift colors, shatter it into pieces, bend it like a lens, add glow. Most can work on all layers or on just one.</p>
+    </div>
+    <div>
+      <h3>🌑 Shadows</h3>
+      <p>Two <b>shadow</b> layers carve sharp black patterns out of everything else. They're the easiest way to make a busy picture look crisp.</p>
+    </div>
+  </div>
+
+  <h3>Looks and setup</h3>
+  <p>Most settings describe a <b>look</b> (layers, effects, colors, shapes). A <b>preset</b> is a saved look. A few folders are your <b>setup</b> instead (Transitions, Auto-cycle, Rando, Audio Reactivity, Projector, Display and so on): presets never change them.</p>
+
+  <h3>What changes the look while it plays</h3>
+  <table>
+    <tr><th>Who</th><th>What happens</th><th>Smooth?</th></tr>
+    <tr><td><b>You</b>, changing a setting</td><td>It changes at once.</td><td>Instant</td></tr>
+    <tr><td><b>Picking a preset</b></td><td>Glides to that preset's look.</td><td>✓ Smooth</td></tr>
+    <tr><td><b>Auto-cycle</b></td><td>Moves to the next preset, stays a while, moves on.</td><td>✓ Smooth</td></tr>
+    <tr><td><b>Rando</b></td><td>A random new look, or new colors.</td><td>✓ Smooth</td></tr>
+    <tr><td><b>Drift</b> (a Rando mode)</td><td>Small steps around the current look.</td><td>✓ Smooth</td></tr>
+  </table>
+  <p><b>Transitions → Length</b> sets how long the smooth changes take, in beats or seconds. During one, numbers and colors glide, palettes melt into each other, and layers and effects fade in and out.</p>
+
+  <h3>Colors</h3>
+  <p>Every layer has its own <b>Palette</b> (2–8 colors). <b>Palettes → Use on all layers</b> gives every layer the same palette in one click. Make your own palettes in <b>Palettes → Palette editor</b> or on the phone. <b>Color cycling</b> and <b>Loudness color</b> add movement on top.</p>
+</section>
+
+<section id="easy">
+  <h2>⚡ Easy buttons</h2>
+  <p class="lead">One press sets up a whole show and starts it. They're at the top of the panel and on the phone's <b>Quick</b> tab (and in the tray icon's menu). Press another one at any time to switch, or change any setting afterwards to make it your own.</p>
+  <p><b>⏸ Pause</b> sits above them (and in the tray icon's menu, and on the phone's Quick tab): it stops the picture completely, so the graphics card rests, and the picture stays as it was. Press <b>▶ Resume</b> to go on. Runelight always starts running, even if you quit it while paused.</p>
+  <div class="cards">
+    <div class="card" style="--c: var(--c2)">
+      <h3>🤩 Wow Me</h3>
+      <ul class="easy">
+      <li><b>Plays</b> <span>the <b>Wow Me</b> playlist from the top, in order</span></li>
+      <li><b>Each preset</b> <span>no stay: glides straight into the next</span></li>
+      <li><b>Change on a beat</b> <span>off</span></li>
+      <li><b>Transitions</b> <span>40 seconds</span></li>
+      <li><b>Rando</b> <span>off</span></li>
+      <li><b>Colors</b> <span>each preset brings its own</span></li>
+      </ul>
+    </div>
+    <div class="card" style="--c: var(--c3)">
+      <h3>♾️ Oops, All Transitions</h3>
+      <ul class="easy">
+      <li><b>Plays</b> <span>all built-in presets, in Smart shuffle</span></li>
+      <li><b>Transitions</b> <span>128 beats, with 🌊 Flow: the next preset starts half-way, so two presets glide at once and the picture never stops moving; layers take turns a little (20%)</span></li>
+      <li><b>Rando</b> <span>settings aren't randomized</span></li>
+      <li><b>Colors</b> <span>presets don't bring their own; Rando switches to a random saved palette every 128 beats</span></li>
+      </ul>
+    </div>
+    <div class="card" style="--c: var(--c4)">
+      <h3>🌀 Chaos</h3>
+      <ul class="easy">
+      <li><b>Starts with</b> <span>a completely random look (Rando at 100%, with its usual rules) in a random saved palette</span></li>
+      <li><b>Plays</b> <span>no presets: auto-cycle is off</span></li>
+      <li><b>Transitions</b> <span>64 beats</span></li>
+      <li><b>Rando</b> <span>changes 35% of the settings every 64 beats</span></li>
+      <li><b>Colors</b> <span>half the colors swap to a new color scheme every 128 beats</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="refnote">Every button turns 🔒 Keep current colors off, and all of them except ♾️ Oops, All Transitions turn 🌊 Flow off. None of them changes the pattern center or the side blackout.</p>
+</section>
+
+<section id="auto">
+  <h2>Let it run by itself</h2>
+  <div class="grid2">
+    <div>
+      <h3>🔁 Auto-cycle</h3>
+      <p>Moves from preset to preset: a smooth transition, then it <b>stays</b> on each one for a while (in beats or seconds). Set <b>Stay on each preset</b> to 0 for an endless glide. <b>Order</b> plays them shuffled or in your own order; <b>Presets used</b> lets you leave some out.</p>
+    </div>
+    <div>
+      <h3>🎲 Rando</h3>
+      <p>Press <b>🎲 Rando</b> for a random new look, or tick <b>Auto-randomize</b> to do it every few beats (settings and colors on their own timers). Choose whether it changes the <b>settings</b>, the <b>colors</b>, or both, and how much. Rando keeps things clean and mostly left-right symmetric.</p>
+    </div>
+    <div>
+      <h3>🌊 Drift</h3>
+      <p>A gentler Rando mode: small steps around the current look, so it keeps evolving without ever jumping. Great together with Auto-cycle: a new preset every so often, drifting in between.</p>
+    </div>
+    <div>
+      <h3>📋 Playlists</h3>
+      <p>Named lists of presets, in your order: a calm set, a peak-time set… Make them in <b>Presets → Playlists</b> (or on the phone's <b>Presets</b> tab). Then set Auto-cycle's <b>Presets to use</b> to <b>A playlist</b> and pick one under <b>Playlist</b>: it plays them in the playlist's order (or shuffled). Or set Rando's <b>Settings</b> to <b>Preset from a playlist</b>: each Rando plays a random preset from it.</p>
+    </div>
+    <div>
+      <h3>🔢 Next preset</h3>
+      <p>Jumps to the next preset right away, whether Auto-cycle is on or not.</p>
+    </div>
+    <div>
+      <h3>⚡ Easy buttons</h3>
+      <p>One press sets up a whole show and starts it. See <a href="#easy">Easy buttons</a> for what each one does.</p>
+    </div>
+  </div>
+</section>
+
+<section id="yours">
+  <h2>Your own looks</h2>
+  <ul class="tips">
+    <li><b>Start from scratch:</b> <b>Presets → 🆕 Create preset</b> gives you a black screen to build on: every layer and effect switches off and every look setting goes back to its default. Auto-cycle and Auto-randomize stop, so nothing changes the look while you work. Then switch on layers and effects, and save it (<b>Save &amp; delete</b>, below).</li>
+    <li><b>Save a look:</b> <b>Presets → Save &amp; delete</b>, type a name, press <b>💾 Save current look</b>. Only what you see is saved: layers and effects that are off are saved as off, without their settings (switch one on later and it starts from its usual settings).</li>
+    <li><b>Save it in one press:</b> <b>📸 Save what's playing</b> (in <b>⚡ Easy buttons</b>, <kbd>Ctrl</kbd>+<kbd>S</kbd>, or on the phone's Quick tab) saves the look on screen, colors included, with a name from the date and time (like "Snapshot Nov 1 21:34"). It catches exactly what's on screen at that moment, also in the middle of a transition: every slider and color as it is, a layer at its current (faded) brightness, an effect on if it's at least half there. Colors caught while one palette melts into another are saved as a new palette of those exact colors, named after the snapshot ("Snapshot Nov 1 21:34 colors"), so the look comes back just as you saw it. From the panel or the phone, it's one of your presets either way.</li>
+    <li><b>Lock the colors:</b> <b>Palettes → 🔒 Keep current colors</b> (also on the phone). While it's on, picking a preset, auto-cycle, Next preset and Rando all keep the colors on screen, and Rando makes no new colors. You can still change colors by hand.</li>
+    <li><b>Make a playlist:</b> <b>Presets → Playlists</b>: type a name and press <b>New playlist</b>, pick presets under <b>Preset</b> and press <b>Add</b>, drag ☰ to reorder, × to remove. A preset can be in several playlists. Playlists are shared with the phone. <b>Export playlists to file</b> / <b>Import playlists from file…</b> back them up or bring them to another PC (one with the same name is replaced, the others are added).</li>
+    <li><b>Make a palette:</b> the <b>Palettes</b> folder has a color wheel and color schemes (complementary, triadic…).</li>
+    <li><b>Make it permanent:</b> your own presets and palettes live in that one browser. Ask Claude to <b>"bake in"</b> a preset or palette by name, and it becomes a ★ built-in everywhere, including other PCs.</li>
+    <li><b>Take your settings with you:</b> <b>Presets → Files → Export current settings</b> saves every setting as it is now (the look <i>and</i> your setup, like Projector and sound) to a file. <b>Import settings file…</b> brings it back: on another PC, or after installing a new version. The phone can do the same (see below).</li>
+    <li><b>Start over:</b> <b>Reset → Reset all settings to defaults</b>, at the very bottom. Your presets and palettes stay.</li>
+  </ul>
+  <h3>Finding your way in the panel</h3>
+  <ul class="tips">
+    <li>Every folder has its own <b>color</b>. A <b>lit dot</b> means that layer or effect is on.</li>
+    <li>Type in the <b>search box</b> at the top to find any setting. <kbd>Esc</kbd> clears it.</li>
+    <li>Below Presets, the folders are grouped under headings: <b>Colors</b>, <b>Show</b>, <b>Layers</b>, <b>Effects</b> and <b>Settings</b>. Click a heading to fold that whole group away (click again to bring it back). Layers and Effects show how many are switched on.</li>
+    <li>A layer's settings only show while its <b>On</b> box is ticked.</li>
+  </ul>
+</section>
+
+<section id="phone">
+  <h2>Phone remote</h2>
+  <ol class="steps">
+    <li>At the top of Runelight's panel, press <b>📱 Phone remote</b>. A box with a big <b>QR code</b> and the address opens inside Runelight (<b>Close</b>, <kbd>Esc</kbd> or a click beside it closes it).</li>
+    <li>Point your phone's camera at it and tap the link. Your phone must be on the <b>same Wi-Fi</b>. The first time, allow Runelight on <b>Private networks</b> if Windows asks. The remote works whenever Runelight is open.</li>
+    <li>Tip: in your phone's browser, choose <b>Add to Home screen</b> so it opens like an app.</li>
+  </ol>
+  <div class="grid3">
+    <div><h3>Quick</h3><p>The ⚡ Easy buttons and <b>📸 Save what's playing</b>: one tap each.</p></div>
+    <div><h3>Presets</h3><p><b>⏭ Next preset</b>, what's <b>playing now</b> (also while it glides in), and the preset list with a search box. Tap <b>Preset list</b> to fold it away and reach the playlists.</p></div>
+    <div><h3>Show</h3><p>Transitions, auto-cycle and Rando: everything to run the show.</p></div>
+    <div><h3>Look</h3><p>Every layer and effect setting of the picture, plus <b>Save current look</b> to save it as one of your presets under a name.</p></div>
+    <div><h3>Setup</h3><p>Audio Reactivity, Hotspot guard, Projector, Flash limiter, Display and Settings, plus settings files (below). Presets never change these.</p></div>
+    <div><h3>Colors</h3><p>One palette on all layers, each layer's palette, and a palette editor: tap the palette's colors to open the color editor (wheel, swatches, ‹ › to step through the colors, + Add / Remove, apply a color scheme, Done or Cancel).</p></div>
+  </div>
+  <p>The dot next to <b>Runelight Remote</b> is green while the phone is connected (amber: connecting; red: a problem, with the reason under it).</p>
+  <h3>Settings file</h3>
+  <p>Tuned everything from the phone in front of the projector? On the <b>Setup</b> tab, press <b>⬇ Export current settings</b>: every setting is saved to a file on the phone (usually in Downloads). Later, or on another PC, choose <b>Everything</b>, <b>Setup only</b> (Projector, sound, transitions…) or <b>Look only</b> and press <b>⬆ Import…</b> to pick that file. Files from older versions work too: settings added since then keep their usual values.</p>
+  <p class="note">Runelight remembers its settings by itself, also across updates, so the file is for backups and other PCs.</p>
+  <p><b>Sliders</b> only move when you drag sideways, so scrolling never changes anything by accident. <b>Colors</b> open Runelight's own color picker (with black and white).</p>
+  <p class="note">Presets and palettes saved on the phone are your own, the same as ones saved in the panel: they show without a mark and can be deleted from either.</p>
+</section>
+
+<section id="app">
+  <h2>The app</h2>
+  <ul class="tips">
+    <li><kbd>F</kbd> = fullscreen, <kbd>H</kbd> = hide or show the panels, <kbd>Ctrl</kbd>+<kbd>S</kbd> = save what's playing. In fullscreen the panels hide by themselves.</li>
+    <li>While Runelight is open, the screen never goes dark or to sleep.</li>
+    <li><b>System → Hide the mouse pointer when still</b>: the pointer disappears after two seconds without moving (on by default). In wallpaper mode it disappears over the desktop too, never over other programs.</li>
+    <li><b>System → Start when you log in</b>: Runelight opens by itself, fullscreen, when you log in.</li>
+    <li><b>📖 Guide</b> at the top of the panel opens this guide.</li>
+  </ul>
+  <h3>Wallpaper mode</h3>
+  <p>Runelight as your desktop wallpaper: the picture runs behind the desktop icons, on every screen (drawn once and copied to the other screens, so a second screen costs almost nothing). Switch it on with <b>System → Wallpaper mode</b>, the tray icon's menu or the phone.</p>
+  <ul class="tips">
+    <li>The wallpaper itself can't be clicked. The controls get <b>their own window</b>, <b>Runelight controls</b> (the whole settings panel; <kbd>Ctrl</kbd>+<kbd>S</kbd> saves what's playing there too), while the wallpaper keeps running: press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> from anywhere, or click the <b>Runelight icon in the tray</b> (next to the clock; click the <b>^</b> arrow if it's hidden). <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> again, or the window's ✕, puts it away.</li>
+    <li>The tray icon's menu (right-click) also has <b>⏸ Pause</b> / <b>▶ Resume</b>, <b>Next preset</b>, <b>🎲 Rando</b>, the <b>⚡ Easy buttons</b>, <b>Wallpaper mode</b> on/off and <b>Quit</b>. The <b>phone remote</b> works as always.</li>
+    <li>Back to the normal window: untick <b>System → Wallpaper mode</b> (in the controls window), or untick it in the tray menu.</li>
+    <li>For a show: set Windows to <b>Extend</b> with the projector, switch on wallpaper mode (the picture fills every screen), and keep the controls window on the laptop's screen.</li>
+    <li>While a program covers a whole screen (a game, a fullscreen video), the wallpaper rests and leaves the graphics card to it.</li>
+    <li>Runelight remembers the mode: with <b>Start when you log in</b> on, it comes back as the wallpaper.</li>
+    <li>Don't run Wallpaper Engine at the same time: both draw on the same layer (Runelight warns you if it's running).</li>
+  </ul>
+</section>
+
+<section id="settings">
+  <h2>All settings</h2>
+  <p class="refnote">Every folder and setting, for when you want the details. Tap a folder to open it. In the app, the search box at the top of the panel finds any setting by name.</p>
+<h3 class="refgroup">Presets, transitions and palettes</h3>
+<details class="ref" id="presets"><summary>Presets</summary><p>A preset is a saved <strong>look</strong>. The list has the presets you saved first, A–Z, then the ★ built-in presets, A–Z.</p>
+<p>The folder is arranged by how often you need things: playing at the top, saving below, rarely used things folded
+away. Green buttons are the main actions, red-outlined ones delete or reset.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>▶ Now playing</strong></td>
+<td>The preset on screen (or the one a transition is moving to, marked <em>gliding in…</em>; <em>+ Rando changes</em> once Rando or Drift has changed it). Runelight remembers it when you close and reopen it; after Reset or Create preset nothing is named. Click it to pick that preset in the list, for example to save your own copy. The phone shows the same line on its Presets tab.</td>
+</tr>
+<tr>
+<td><strong>Preset</strong> + <strong>▶ Load selected</strong></td>
+<td>Picks a preset and glides to it (only the look changes, never your setup). How long the transition takes is set under <strong>Transitions</strong> (see <a href="#transitions">Transitions</a>).</td>
+</tr>
+<tr>
+<td><strong>Next preset ⏭</strong></td>
+<td>Goes to the next preset right away (with the usual transition), with auto-cycle on or off. The preset is chosen by Auto-cycle's <em>Presets to use</em>, <em>Presets used</em> and <em>Order</em>; afterwards auto-cycle stays on it for its usual time, and Drift wanders around it.</td>
+</tr>
+<tr>
+<td><strong>🆕 Create preset</strong></td>
+<td>A blank start for a new preset, at once (no transition): every layer and effect off and every look setting at its default, so the screen is black. Auto-cycle and Auto-randomize stop. Asks first, since the look on screen is replaced.</td>
+</tr>
+<tr>
+<td><strong>Save &amp; delete</strong> → <strong>Name</strong> + <strong>💾 Save current look</strong></td>
+<td>Saves the look on screen under that name. Picking a preset in the list fills in its name; change it to save a new preset. An existing preset of yours with that name is replaced. Built-in ★ presets are never overwritten: using a built-in's name makes your own copy.</td>
+</tr>
+<tr>
+<td><strong>Save &amp; delete</strong> → <strong>Delete selected preset</strong></td>
+<td>Deletes one of your own presets.</td>
+</tr>
+<tr>
+<td><strong>Files (backup / share)</strong> → <strong>Export selected to file</strong> / <strong>Import from file…</strong></td>
+<td>Saves a preset as a <code>.json</code> file, or loads one (for backups, other computers, or baking in).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reset all settings to defaults</strong> is in its own <strong>Reset</strong> folder at the very bottom of the panel (it puts every
+setting back to its default, with every layer and effect off, so the screen goes black; your saved presets and palettes stay).
+The very first time Runelight opens on a computer it shows the ★ Lens Flair preset instead; after that it always opens with
+whatever was on screen when you closed it. The starting values of each layer are chosen to look good as soon as you switch it
+on: the Mandala uses only Runes, the Shadows use the crisp line patterns, and Bloom is a clean glow rather than a
+haze.</p>
+<p>Presets saved on the phone remote are your own presets too.</p></details>
+<details class="ref" id="transitions"><summary>Transitions</summary><p>Every change of look (picking a preset, auto-cycle, Next preset, Rando, Drift) is a smooth transition, never a
+sudden cut. How long it takes is the one <strong>Transitions</strong> setting (Show → Transitions):</p>
+<ul>
+<li><strong>Numbers and colors</strong> glide to their new values; <strong>palettes</strong> melt from the old colors into the new ones.</li>
+<li><strong>Layers</strong> fade in and out with their opacity (the Shadows with their darkness).</li>
+<li><strong>Effects</strong> slide in from "doing nothing" and out to it:
+  Bloom and Echo grow from 0; Tracers' trails grow longer from nothing; Beat fade's
+  darkness deepens from 0; Loudness color starts with no color change; Color cycling ramps up (and when leaving, the
+  colors ease back to their true hues); Lensing's ring grows out of the center; the Kick shockwave's ripples grow from nothing; <strong>Shatter</strong> starts whole and slowly
+  cracks apart (no border, spread, drift or tilt at first), and its pieces drift back together when it leaves;
+  the <strong>Kaleidoscope</strong> starts as a small circle in the middle and widens until it fills the screen (and shrinks back
+  into the center when leaving); the <strong>Mirror</strong> folds open from the center line outward. Shadows that "Follow Mirror /
+  Kaleidoscope" follow the reveal.</li>
+<li>A layer or effect that stays on but changes its <strong>shape or style</strong> changes gradually, over the whole
+  transition, without going dark: the Mandala's and the Shadows' shapes morph into the new ones, the Tunnel's rings bend
+  into their new shape, counts (Kaleidoscope facets, laser beams, flow lines, Orbits particles and levels, Echo copies)
+  crossfade, a new <strong>blend mode</strong> or <strong>Color by</strong> blends in, a Mirror change leaves what was there with its old Mirror (and the old look's effects) while what comes in arrives with the new one and the new look's effects (a layer in both looks fades from one into the other), Shatter's pieces close up and break apart in the new shape, and an effect whose <strong>Applies to</strong> changes
+  moves over gradually from one layer to the other.</li>
+<li>A few changes still <strong>dip through nothing</strong> (they fade to "nothing", switch where you can't see it, and come
+  back with the new style): Sacred geometry's Depth copies, Rune ribbons' strokes and the Fractal zoom's fractal type.</li>
+<li>Only auto-cycle, Rando and switching presets use transitions. Settings you change yourself (in the panel or on the
+  phone) show at once, also in the middle of a transition: the transition carries on around your
+  change (switching a layer or effect on or off ends the transition right away, with your change).</li>
+<li>A transition that interrupts another one carries on from where things are. (A palette that was more than halfway
+  into the next one continues from there.)</li>
+</ul></details>
+<details class="ref" id="palettes"><summary>Palettes</summary><p><strong>Use on all layers</strong> (at the top): pick a palette and every pattern layer switches to it right away (also in the middle of
+a transition). The menu always shows the palette that every layer on screen shares, however it got there (this menu, Prev / Next, a preset, Rando), so you can see which one is showing; when the layers use different palettes it says "(mixed: choose one…)". It's also on the phone (Colors tab →
+<strong>All layers</strong>).</p>
+<p><strong>⏮ Prev palette</strong> and <strong>Next palette ⏭</strong> (just below, side by side, also on the phone): every pattern layer moves one palette back or on in the list, in the menu's order (the built-in palettes A–Z, then yours A–Z), so you can step through them one press at a time. The list wraps round: after the last one comes the first, and before the first comes the last. If the layers that are on use different palettes, or one that isn't a saved palette (🎲 Rando colors, the palette being edited), either button starts at the top of the list.</p>
+<p><strong>🔒 Keep current colors</strong>: locks the colors on screen. While it's on, every change of look keeps them: picking a preset
+yourself, auto-cycle, Next preset, Rando and playlists. Every layer keeps its palette (a layer that comes on takes the
+palette of one already showing), the Rando colors and Color cycling stay as they are, and Rando makes no new colors.
+You can still change colors by hand. Also on the phone (Presets tab, under Next preset, and the Colors tab).</p>
+<p>Make your own color palettes in <strong>Palettes → Palette editor</strong>. They appear in every layer's <strong>Palette</strong> menu.</p>
+<ol>
+<li>Set <strong>Colors</strong> (1–8). The palette's colors show as a row of squares: click one to select it.</li>
+<li>Change the selected color on the <strong>color wheel</strong>: drag on the wheel (around = color, toward the edge = more
+   vivid), use the <strong>Brightness</strong> slider, or type a color code like <code>#ff00a0</code>. Every palette color shows as a dot on
+   the wheel; grab a dot to select and move that color.</li>
+<li><strong>Color scheme</strong> + <strong>Fill palette from the selected color</strong>: keeps the selected color and picks the others to go
+   with it: <strong>Complementary</strong> (its opposite), <strong>Split-complementary</strong>, <strong>Triadic</strong> (three-way), <strong>Rectangle</strong> (two
+   pairs of opposites), <strong>Square</strong> (four-way), <strong>Pentadic</strong> (five-way), <strong>Hexadic</strong> (six-way), <strong>Analogous</strong> (its
+   neighbors) or <strong>Monochromatic</strong> (shades of the one color). It fills up to the <strong>Colors</strong> number (up to 8): when the
+   scheme has fewer colors, lighter, deeper and slightly shifted shades of its colors fill the extra places, next to
+   their color. With <strong>Add in-between colors</strong> ticked, an extra color is added wherever two colors would blend into
+   gray (layers glide from one palette color to the next).</li>
+<li>To watch your edits live, set a layer's <strong>Palette</strong> to <strong>✎ Palette editor (live)</strong>.</li>
+<li>
+<p>Type a <strong>Name</strong> and press <strong>Save palette</strong>.</p>
+</li>
+<li>
+<p><strong>Load or delete a palette</strong>: pick any palette and press <strong>Load into the editor</strong> to start from its colors (your
+  own palettes, marked "yours", keep their name, so <strong>Save palette</strong> updates them). <strong>Delete</strong> removes one of your own.</p>
+</li>
+<li><strong>Backup</strong>: <strong>Export my palettes to file</strong> / <strong>Import palettes from file…</strong> saves or loads all your palettes as a .json file.</li>
+<li>Every Palette menu lists the built-in palettes in alphabetical order, then 🎲 Rando colors, then your own palettes (saved here or on the phone), also alphabetical.</li>
+<li>Palettes are stored on this PC. Deleting a palette that a layer uses switches that layer back to its default.</li>
+<li>The phone remote's <strong>Colors</strong> tab edits the same "palette being edited", so its changes show here too. Palettes
+  saved on the phone are your own palettes too (see
+  <a href="#phone">Remote control</a>).</li>
+</ol></details>
+<h3 class="refgroup">Setup</h3>
+<details class="ref" id="transitions-2"><summary>Transitions</summary><p>How long every change of look takes: picking a preset yourself, <strong>Next preset</strong>, auto-cycle, Rando and Drift all use
+this one setting (see <a href="#transitions">Transitions</a> for how things glide, fade and melt).</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Count in</strong></td>
+<td><strong>Beats</strong> (they follow the song's tempo: 8 beats is 4 seconds at 120 BPM, 3 at 160; 120 BPM when there's no beat) or <strong>Seconds</strong>.</td>
+</tr>
+<tr>
+<td><strong>Length</strong></td>
+<td>How long each transition takes, in whole beats or seconds, up to 256 (32 on a fresh start). 0 = an instant cut.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="auto-cycle"><summary>Auto-cycle</summary><p>Runs the show by itself: it moves to the next preset (with the transition above), stays on it for a while, then moves
+on. Every setting shows even while it's off, so you can set it up first.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On</strong></td>
+<td>Switches auto-cycle on.</td>
+</tr>
+<tr>
+<td><strong>Presets to use</strong></td>
+<td>Built-in and mine / Built-in only / Mine only.</td>
+</tr>
+<tr>
+<td><strong>Order</strong></td>
+<td><strong>Shuffle</strong> (random, never the same twice in a row), <strong>In order</strong> (the order of the preset list: yours A–Z, then the built-ins A–Z), or <strong>Smart shuffle</strong> (grouped by symmetry): every preset plays once per round, shuffled, but grouped by symmetry: no symmetry, then a two-way Mirror, then a four-way Mirror, then a Kaleidoscope. So the picture only switches mirror style a few times per round instead of at almost every change. Within a group the symmetry stays exactly as it is: the next preset keeps the Mirror and Kaleidoscope settings already showing (direction, facets, reflect, what they apply to), since those can't glide and would otherwise make the effect shrink away and come back. (A preset may then show, say, 8 kaleidoscope facets instead of its own 12; the preset itself isn't changed.) The next round goes the other way (Kaleidoscope first), so the jump between rounds stays within one group, and a preset never plays twice in a row.</td>
+</tr>
+<tr>
+<td><strong>Count in</strong></td>
+<td><strong>Beats</strong> or <strong>Seconds</strong> for the setting below. Beats count the real beats (as 120 BPM when the music has none), so each change starts on a beat.</td>
+</tr>
+<tr>
+<td><strong>Stay on each preset</strong></td>
+<td>How long each preset stays after its transition, in whole beats or seconds. <strong>0 = always moving</strong>: one even glide straight into the next (what used to be "Morph").</td>
+</tr>
+<tr>
+<td><strong>Change on a beat</strong></td>
+<td>Counting in seconds: when a change is due, waits for the next beat (up to 2 seconds), so it lands on the music.</td>
+</tr>
+<tr>
+<td><strong>🌊 Flow (overlapping transitions)</strong> + <strong>Flow: next starts at (%)</strong>, <strong>Flow: layers take turns (%)</strong></td>
+<td>Transitions overlap, so something is always gliding: the next preset starts while the current one is still arriving (when its transition is that far along, e.g. 50% = half-way; 100% = right after it), and <em>Stay on each preset</em> isn't used (it's greyed out while Flow is on). Every transition still completes on its own: the look always heads for the newest preset, and colors blend smoothly through up to four palettes at once. <em>Layers take turns</em> spreads each layer's and effect's part over the transition (0 = all together), for a rolling, wave-like change. Rando may overlap too (Drift steps blend in between presets). With 32-beat transitions at 50%, a new preset starts every 16 beats.</td>
+</tr>
+<tr>
+<td><strong>🎨 Use playlist's colors</strong></td>
+<td>Ticked (the usual): each preset auto-cycle or Next preset moves to brings its own colors. Unticked: they bring in each preset's shapes and movement but keep the colors you see now (palettes, Rando colors and Color cycling). Colors then only change when Rando or you change them, and the next preset keeps those new colors. (It works the same with any <em>Presets to use</em>, not only a playlist.) Unlike Palettes → <strong>🔒 Keep current colors</strong>, Rando can still change colors. Picking a preset yourself still brings its own colors.</td>
+</tr>
+<tr>
+<td><strong>Presets used</strong> (sub-folder)</td>
+<td>A tick box per built-in preset, A–Z: untick presets that clash with others, and auto-cycle and Next preset leave them out. Your own presets always count.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="rando"><summary>Rando</summary><p>A random new look at the press of a button, or by itself. It only ever changes look settings: never the Projector settings,
+audio, beat, flash limiter, display or other setup settings. Numbers stay within ranges that look good on black (no
+giant white glows, no invisible layers). Each change is a transition (see <strong>Transitions</strong> above). If you like what it
+made, save it as a preset. Every setting shows even while Auto-randomize is off. Auto-cycle and Auto-randomize can run
+together: for example, a new preset every 64 beats with Drift wandering around each one in between.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auto-randomize</strong></td>
+<td>Changes the look by itself. Settings and colors each have their own timer (<strong>Settings: every</strong> and <strong>Colors: every</strong>, below), so for example the colors can change every 8 beats and the settings every 32. Counting seconds, it waits up to 2 seconds for a beat, so the change lands on the music. Equal timers change both together. When a change comes due while a transition is still running (to a new preset, or Rando's own last change), it waits until that transition has finished, so every transition completes (otherwise a timer shorter than the transition would keep restarting it, and a layer or effect on its way out would never switch off). When Rando and Auto-cycle change at the same time, Auto-cycle goes first: its new preset arrives completely, then Rando makes its change (a Rando change that a new preset cuts off within a second is made again afterwards). The Rando button itself always changes the look at once.</td>
+</tr>
+<tr>
+<td><strong>🎲 Rando</strong> (button)</td>
+<td>Makes a random new look now. Also on the phone remote.</td>
+</tr>
+<tr>
+<td><strong>Randomize settings</strong> + <strong>Settings: count in</strong> / <strong>Settings: every</strong> + <strong>Settings</strong></td>
+<td>Tick to let Rando change settings; with Auto-randomize, they change every <em>Settings: every</em> beats or seconds. Then choose how. <strong>Randomize settings</strong>: 2–5 layers on (at least one that draws light, not only Shadows), 0–4 effects on, and their settings shuffled. When the Fractal zoom, Orbits, Caustics or Rune ribbons is on, a Mirror or Kaleidoscope is always applied to it, so it stays symmetrical. Everything that spins in a Rando or Drift look turns the same way on screen (turns against each other look like shaking), and the Mandala's <b>Twist sway</b> stays gentle. Rando also leans toward left-right symmetry: about 3 in 4 looks get a Mirror or Kaleidoscope, the Mirror is usually <strong>Left ↔ right</strong> (sometimes <strong>Both</strong>), and the Kaleidoscope usually reflects and only uses even facet counts. It never touches <strong>Color cycling</strong> (on or off, and its settings stay as they are). For a Shadow that's on, Rando also switches its own <strong>Trails</strong> (about one look in eight), and picks the shadow's <strong>Darkness</strong> as fully dark (100%) half of the time. Nothing spins fast in a Rando look: Spin stays within about 9° a second, Mids → spin adds at most about 10° more, the Kaleidoscope's Slice drift and the trails' turn stay gentle, and Laser sweeps stay moderate. (Beat steps, which snap a pattern round on the beat, can still happen on every beat.) Orbits are kept light (fewer particles and levels). <strong>Drift</strong>: small changes around the look: about a third of the sliders of the layers and effects that are showing take a step from where they are, staying within a band around the look it started from, and now and then one shape, pattern or style swaps (keeping Rando's symmetry rules). It never switches layers or effects on or off and never changes colors or color shifting (each layer's Color by, Color drift and Color jump, Tracers' Trail color shift, Color cycling), opacity, blend modes, how things react to the music, the Mirror's direction or the Kaleidoscope's facet count. A new preset (or a Rando look) becomes the new starting look.</td>
+</tr>
+<tr>
+<td><strong>Randomize colors</strong> + <strong>Colors: count in</strong> / <strong>Colors: every</strong> + <strong>Colors</strong></td>
+<td>Tick to let Rando change colors; with Auto-randomize, they change every <em>Colors: every</em> beats or seconds. Then choose how. The 🎲 Rando button always changes both. <strong>Random saved palette</strong>: every layer switches to one palette picked at random from the Palette menu (built-in, baked and your own palettes; never the one showing now, nor a mostly washed-out one like Silverado). <strong>Random color scheme</strong>: every layer switches to the <strong>🎲 Rando colors</strong> palette, filled with 3–8 vivid colors that follow a color-wheel scheme (see <strong>Color scheme</strong>). <strong>Fully random</strong>: 2–8 colors at completely random hues, without any color-wheel logic (kept fairly vivid and bright, since dull or dark colors barely show on black), also in the Rando colors palette. With both boxes unticked, Rando does nothing.</td>
+</tr>
+<tr>
+<td><strong>Settings: how much (%)</strong></td>
+<td>How much of the settings change: 10 = about a tenth of them, 100 = all new. For <strong>Drift</strong>: how big the steps are and how far it may wander (30%: steps up to 10% of a slider's range, within ±25% of the start, a swap about every 4th step; 100%: steps up to a third, anywhere in the safe range).</td>
+</tr>
+<tr>
+<td><strong>Colors: how much (%)</strong></td>
+<td>For <strong>Random color scheme</strong>: each color has that chance of being replaced, new colors match the scheme of the colors that stay (at 100% a new scheme starts), and the scheme turns further round the color wheel the higher it is. (A saved palette or fully random colors are always all new.)</td>
+</tr>
+<tr>
+<td><strong>Color scheme</strong></td>
+<td>(For <strong>Random color scheme</strong>.) Which color-wheel scheme Rando's colors follow: <strong>Any</strong> (a different one each time), <strong>Analogous</strong> (neighbors on the color wheel), <strong>Complementary</strong> (opposites), <strong>Split-complementary</strong> (one color plus the two beside its opposite), <strong>Triadic</strong> (three evenly spaced), <strong>Rectangle</strong> (two pairs of opposites), <strong>Square</strong> (four evenly spaced), <strong>Pentadic</strong> / <strong>Hexadic</strong> (five / six evenly spaced), <strong>Monochromatic</strong> (one color in many shades). Palettes with more colors than the scheme get lighter, deeper and slightly shifted shades of the scheme's colors. Colors are placed so neighbors blend cleanly; where two would blend into gray or brown, Rando adds an in-between "bridge" color (a softer one between opposites, only as pale as it must be). Each palette also has a <strong>tone</strong>: neon, bright, soft pastel, deep, or mixed (neon with soft accents). Colors stay fully to medium saturated: never washed out, and a pale color left over from before is always replaced, so it can't make the whole palette pale. Yellows and oranges are always bright, so they never look khaki. The colors keep moving: each press turns the scheme around the color wheel (up to half-way at 100%), <strong>Any</strong> often switches to another scheme, and the tone sometimes changes, so repeated presses wander to completely different colors.</td>
+</tr>
+<tr>
+<td><strong>Rando colors</strong> (sub-folder): <strong>Colors used</strong> / <strong>Color 1–8</strong></td>
+<td>The <strong>🎲 Rando colors</strong> palette (one of the choices in every Palette menu), which Rando fills with random colors. It is part of the look, so a preset saved afterwards keeps these colors (pressing Rando again changes the palette, not the saved preset's copy). You can also pick these colors by hand.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="audio-reactivity"><summary>Audio Reactivity</summary><p>How the sound is turned into the bass/mid/treble levels the visuals react to.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reactivity</strong></td>
+<td>Overall amount of reaction to the music (0 = none, 1 = normal, up to 3 = wild).</td>
+</tr>
+<tr>
+<td><strong>Auto gain</strong></td>
+<td>Evens out loud and quiet songs, so the visuals react the same at any volume.</td>
+</tr>
+<tr>
+<td><strong>Silence below</strong></td>
+<td>Below this volume the music counts as silence: the visuals keep a gentle idle movement instead of reacting.</td>
+</tr>
+<tr>
+<td><strong>Attack (ms)</strong></td>
+<td>How fast the levels rise when the music gets louder (lower = snappier).</td>
+</tr>
+<tr>
+<td><strong>Release (ms)</strong></td>
+<td>How fast they fall back (higher = smoother, longer glow).</td>
+</tr>
+<tr>
+<td><strong>Bass / Mid / Treble weight</strong></td>
+<td>Boost (above 1) or reduce (below 1) one part of the sound.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="audio-reactivity--beat-sub-folder"><summary>Audio Reactivity → Beat (sub-folder)</summary><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mode</strong></td>
+<td><strong>Steady (beat tracker)</strong>: after a few seconds of music it locks onto the beat and keeps time with it, even when the bass line is busy. <strong>Steady + beat model</strong> (default): also uses the small trained beat model (the one that finds the bar position). For the first ~12 seconds of a song it works like Steady; then the model's beat takes over, which in tests on 14 recorded songs hit more real beats (76% instead of 56%) and flashed far less often between beats. It keeps the model running all the time (a little more CPU work) and needs the app (not a plain browser). On the audio meter, the BPM turns gold while the model gives the beats. <strong>Single kicks only</strong>: reacts to each kick on its own, for music without a steady beat.</td>
+</tr>
+<tr>
+<td><strong>Accent the "1"</strong></td>
+<td>Makes the beat hit harder on the first beat of each bar and softer on beats 2–4: every layer's Beat → punch and the other beat reactions. 0.5 on a fresh start (the "1" hits 1.25× as hard as before, beats 2–4 0.75×); at 1 the "1" hits three times as hard as the other beats; 0 = all beats the same. It uses the bar position (known about 12–40 seconds into a song); until then all beats stay the same. While it's above 0, the bar model keeps running.</td>
+</tr>
+<tr>
+<td><strong>Timing (ms)</strong></td>
+<td>Shifts beats earlier (negative) or later (positive). If the flash feels late compared to what you hear, move it more negative (e.g. −150); if early, toward 0 or positive. 0 on a fresh start (Reset); updating Runelight keeps the value you had. Each computer keeps its own value, so calibrate on the real setup (the <em>Beat test flash</em> below helps): projectors often need more negative, Bluetooth speakers less. It goes from −400 to +200.</td>
+</tr>
+<tr>
+<td><strong>🎬 Set Timing from a video…</strong></td>
+<td>Measures Timing for you from a phone video. Get your phone ready to film the screen from where you will watch (an ordinary video, not slow motion; 60 frames a second if the phone offers it; it has to hear the speakers), then press <b>▶ Start the test</b>: Runelight plays a drum beat through the speakers and, once it has found the beat (a few seconds; about 12 with Mode set to <em>Steady + beat model</em>), shows nothing but a flashing ring on black for 20 seconds. Film that, holding the phone still (any key or a click ends it early). It needs Runelight in a window, so turn off <em>Wallpaper mode</em> first. Copy the video to the computer and press <b>Choose the video…</b>: Runelight finds the flashes in the picture and the kicks in the sound, tells you how far apart they are, and offers the Timing that puts the flash on the kick. Reading the video takes as long as the video is. <em>Timing while you filmed</em> is filled in for you; change it only if the video was filmed at another Timing. To use your own music instead (open <em>With your own music instead</em>): play something with a steady kick, tick <em>Beat test flash</em>, and film 10 to 20 seconds. Good to about 15 ms. Timing differs a little between Mode <em>Steady</em> and <em>Steady + beat model</em> (the model's beats come a few tens of milliseconds later), so measure in the mode you will use. Slow-motion videos are turned away: phones let picture and sound drift apart in them. The gap can only be told within half a beat either way (300 ms with the test's drum beat).</td>
+</tr>
+<tr>
+<td><strong>Kick sensitivity</strong></td>
+<td>Used before the tracker locks on, and in "Single kicks only" mode. Lower it if it fires on things that aren't kicks; raise it if it misses kicks. Default 0.4 (chosen from recordings of five real songs: it catches the most kicks before it starts firing on bass notes). To check it: turn on <em>Audio Reactivity → Testing → Show audio meter</em>, set <em>Mode</em> to Single kicks only for a moment, and adjust until the beat dot flashes on every kick and nothing else.</td>
+</tr>
+<tr>
+<td><strong>Test kick</strong></td>
+<td>(Testing sub-folder.) A built-in kick-drum loop instead of the PC's sound, for trying looks without music. Untick it and Runelight listens to the PC again.</td>
+</tr>
+<tr>
+<td><strong>Test kick BPM</strong></td>
+<td>The test kick's tempo (60–200).</td>
+</tr>
+<tr>
+<td><strong>Show audio meter</strong></td>
+<td>Shows the bass/mid/treble meter with a dot that flashes on every beat and the measured BPM. Its bars: <b>B</b>ass, <b>M</b>ids, <b>T</b>reble, <b>E</b>nergy (overall loudness) and <b>K</b>ick. A row of four boxes below it shows which beat of the bar is playing (the "1" in gold): the bar position, found by a small trained model that listens to the last 12 seconds of music every 2 seconds, with how sure it is and how long each analysis took (e.g. <em>85% · 0.23 s</em>). It needs about 12–40 seconds of a song to find the "1"; on some songs (beats that play tricks, half-time feels) it puts the "1" in the wrong place. (App only.) Off on a fresh start (Reset); tick it to check the sound and beat detection. It also shows in fullscreen.</td>
+</tr>
+<tr>
+<td><strong>Beat test flash (for Timing)</strong></td>
+<td>A big bright ring at the pattern center that flashes on every beat, for setting <em>Timing</em> (above) on the real setup (projector, receiver, speakers): judge it from where the audience sits, or film it with your phone and step through the video frame by frame (each frame at 30 fps is 33 ms) to see how far the flash is before or after the thump. On the first beat of each bar (once the bar position is known) the ring is bigger and gold. Also shows in fullscreen. Switch it off for the show.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="hotspot-guard"><summary>Hotspot guard</summary><p>Where layers overlap, their light adds up and can turn into a white-hot spot, glaring and washing out the colors. The guard caps
+how bright any spot can get, with a soft curve, and gives back the color that the adding-up washed out, so overlaps
+stay colorful instead of white. It is part of the setup, so loading a preset never switches it off.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On</strong></td>
+<td>Switches the guard on (off by default).</td>
+</tr>
+<tr>
+<td><strong>Max brightness</strong></td>
+<td>The brightest any spot may get (1 = full white allowed).</td>
+</tr>
+<tr>
+<td><strong>Softness</strong></td>
+<td>How early it starts holding back as things get brighter (0 = a hard cap).</td>
+</tr>
+<tr>
+<td><strong>Keep colors (less white-out)</strong></td>
+<td>How much color it gives back to overlaps that turned whitish.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="projector"><summary>Projector</summary><p>Fits the picture to your stage. Part of your setup: presets, auto-cycle and Rando never change these.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pattern center (up/down)</strong></td>
+<td>Moves the point every pattern radiates from up (positive) or down (negative), as a part of the screen height. All layers and effects follow it, and the picture still reaches every edge.</td>
+</tr>
+<tr>
+<td><strong>Pattern center (left/right)</strong></td>
+<td>The same sideways: right (positive) or left (negative), as a part of the screen width.</td>
+</tr>
+<tr>
+<td><strong>Black out sides (%)</strong></td>
+<td>Turns this much of the screen pure black on the left and on the right (one slider for both), so only the middle is lit. 25 leaves the middle half. Nothing shines into the black, not even glow or trails.</td>
+</tr>
+<tr>
+<td><strong>Black out sides: soft edge (%)</strong></td>
+<td>How wide the soft fade is where each black band meets the picture (a share of the screen width; 0 = a hard edge). The bands themselves stay fully black: the fade reaches into the picture.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="flash-limiter-off-for-now"><summary>Flash limiter (off for now)</summary><p>A safety step that softens sudden bright flashes over large areas. It is built and works, but is off by default for now.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On</strong></td>
+<td>Switches the limiter on.</td>
+</tr>
+<tr>
+<td><strong>Sensitivity</strong></td>
+<td>Higher = smaller brightness jumps already count as a flash.</td>
+</tr>
+<tr>
+<td><strong>Max flashes per second</strong></td>
+<td>How many big flashes are allowed per second (3 matches common photosensitivity guidance).</td>
+</tr>
+<tr>
+<td><strong>Max brightening per frame</strong></td>
+<td>How much an area may brighten in one frame (1 = black to white at once).</td>
+</tr>
+<tr>
+<td><strong>Startup warning</strong></td>
+<td>Shows a photosensitivity notice when the page opens.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="display"><summary>Display</summary><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Background</strong></td>
+<td>Background color (pure black by default, which makes the patterns pop).</td>
+</tr>
+<tr>
+<td><strong>Show FPS</strong></td>
+<td>Shows the frames-per-second counter (off by default). When the picture is drawn with fewer pixels, it shows the % too.</td>
+</tr>
+<tr>
+<td><strong>Resolution</strong></td>
+<td>How many pixels the picture is drawn with. <b>100%</b> (the default) is sharpest; 85% to 50% are smoother on slower graphics cards (the FPS counter then shows the % too). Runelight also draws each screen at its own real resolution, so a projector costs no more than it needs.</td>
+</tr>
+<tr>
+<td><strong>Fullscreen (F) on</strong></td>
+<td>(App only.) Where <kbd>F</kbd> puts the picture when several screens are connected, e.g. a laptop and a projector with Windows set to <em>Extend these displays</em>. <kbd>F</kbd> or <kbd>Esc</kbd> ends it again, from any screen. With one screen, every choice is plain fullscreen.
+<ul>
+<li><b>This screen</b> (the default): fullscreen on the screen the window is on.</li>
+<li><b>Another screen (projector)</b>: the window jumps to the other screen and goes fullscreen there, leaving your own screen free; afterwards it comes back.</li>
+<li><b>Another screen, controls stay here</b>: the picture goes fullscreen on the other screen, and this window keeps the panel, with a live preview behind it, so you can change things during the show.</li>
+<li><b>Mirror on every screen</b>: the same picture on all screens. It's drawn only once and copied, so it costs almost no speed. (A screen with a different shape shows the middle of the picture, trimmed to fit.)</li>
+<li><b>Extend: one picture across all</b>: one big picture spread over all screens, its center in the middle of them all (as Windows arranges the screens). It draws the pixels of every screen, so two screens cost about twice as much: lower <b>Resolution</b> if it gets slow.</li>
+</ul>
+With several screens, prefer Windows' <em>Extend</em> over <em>Duplicate</em>: then each screen gets its own full resolution. HDR output only shows on the screen the window is on.</td>
+</tr>
+<tr>
+<td><strong>HDR output (HDR screens)</strong></td>
+<td>For an HDR monitor or TV (turn on <em>Windows Settings → System → Display → Use HDR</em> first): the brightest parts of the picture shine brighter than normal white. Everything darker looks exactly as without it. Off by default; on a screen without HDR it makes no difference. Costs a little speed (about half a millisecond per frame at 4K on a fast graphics card).</td>
+</tr>
+<tr>
+<td><strong>HDR: highlight boost</strong></td>
+<td>How many times brighter than normal white the brightest parts get (1 = no change, default 2.5). How bright it can really go depends on the screen; above its limit, more makes no difference.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="app-settings"><summary>System</summary><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Start when you log in</strong></td>
+<td>Runelight opens by itself, in fullscreen, when you log in to the computer.</td>
+</tr>
+<tr>
+<td><strong>Wallpaper mode</strong></td>
+<td>The picture behind the desktop icons on every screen, instead of in a window; the controls then get their own window (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd>, see <a href="#app">Wallpaper mode</a>). Untick it to get the normal window back.</td>
+</tr>
+<tr>
+<td><strong>Hide the mouse pointer when still</strong></td>
+<td>The pointer disappears after two seconds without moving, so it never sits on the picture (on by default). In wallpaper mode this works over the desktop; over other programs the pointer stays.</td>
+</tr>
+<tr>
+<td><strong>Check for updates at start</strong></td>
+<td>When Runelight opens, it asks the Runelight download page once whether there's a newer version (on by default). If there is, a note appears at the bottom left with <b>Update now</b> (Windows) or <b>Download page</b> (Mac), and <b>Later</b>. Nothing installs unless you press it. Without internet it simply says nothing. This is the only time Runelight uses the internet; untick it and Runelight never does.</td>
+</tr>
+</tbody>
+</table></details>
+<h3 class="refgroup">Layers</h3>
+<p>The picture is built from layers, drawn in this order: <strong>Mandala</strong>, <strong>Sacred geometry</strong>, <strong>Orbits</strong>, <strong>Tunnel</strong>,
+<strong>Laser rays</strong>, <strong>Flow lines</strong>, <strong>Fractal zoom</strong>, <strong>Caustics</strong>, <strong>Rune ribbons</strong>, then (after the effects) the two <strong>Shadows</strong> on top.
+Every layer starts off (see <a href="#how">How a picture is built</a>).</p>
+<details class="ref" id="mandala"><summary>Mandala</summary><p>Rings of morphing petals and shapes radiating from the center.</p>
+<p class="refsub">Basic settings (at the top of the Mandala folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On</strong></td>
+<td>Shows the layer.</td>
+</tr>
+<tr>
+<td><strong>Opacity</strong></td>
+<td>How strongly the layer shows (0 = invisible).</td>
+</tr>
+<tr>
+<td><strong>Blend</strong></td>
+<td>How it mixes with the layers below: <strong>Add (glow)</strong> adds light (overlaps get brighter), <strong>Screen</strong> is softer, <strong>Lighten</strong> keeps the brightest, <strong>Normal</strong> covers what's below.</td>
+</tr>
+<tr>
+<td><strong>Palette</strong></td>
+<td>Its colors (built-in palettes, 🎲 Rando colors, your own palettes).</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>Zooms the pattern in or out.</td>
+</tr>
+<tr>
+<td><strong>Spin</strong></td>
+<td>Turning speed (negative = the other way, 0 = still).</td>
+</tr>
+<tr>
+<td><strong>Evolve speed</strong></td>
+<td>How quickly its shapes slowly change into new ones (also the speed of "Timer" changes).</td>
+</tr>
+<tr>
+<td><strong>Beat → punch</strong></td>
+<td>How hard this layer hits on each beat: thicker, brighter lines and a little growth.</td>
+</tr>
+<tr>
+<td><strong>Bass → glow</strong></td>
+<td>How much the bass makes it glow brighter.</td>
+</tr>
+<tr>
+<td><strong>Mids → spin</strong></td>
+<td>How much the mids add extra turning, in the direction <b>Spin</b> points (so the layer never rocks back and forth).</td>
+</tr>
+<tr>
+<td><strong>Highs → sparkle</strong></td>
+<td>How much the highs make single lines or particles twinkle.</td>
+</tr>
+</tbody>
+</table>
+<p class="refsub">Its own settings</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mandala</td>
+<td><strong>Symmetry</strong></td>
+<td>How many times the pattern repeats around the circle (3–24).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Detail</strong></td>
+<td>More, smaller rings and petals.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Flow outward</strong></td>
+<td>Rings stream outward from the center (negative = inward).</td>
+</tr>
+<tr>
+<td>Mandala · Rhythm</td>
+<td><strong>Beat ripple</strong></td>
+<td>A wave of light runs outward through the rings on each beat.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Beat step</strong></td>
+<td>Rings snap round by one petal on the beat (alternating directions): off, every 1, 2 or 4 beats.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Morph on</strong></td>
+<td>When the shapes change: on a timer (Evolve speed) or every 4/8/16/32 beats.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Spectrum rings</strong></td>
+<td>Inner rings follow the bass, outer rings the highs.</td>
+</tr>
+<tr>
+<td>Mandala · Look</td>
+<td><strong>Line style</strong></td>
+<td><strong>Outline</strong>, <strong>Double neon line</strong> or <strong>Soft filled</strong> shapes.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Line width (px)</strong></td>
+<td>Thickness of the lines.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Spiral twist</strong></td>
+<td>Bends the rings into spiral arms (negative = the other way).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Twist sway</strong></td>
+<td>Makes the twist move back and forth with the mids.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Color by</strong></td>
+<td>Colors change per <strong>ring</strong>, <strong>around the circle</strong>, or on <strong>alternating petals</strong>.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Color jump</strong></td>
+<td>Jumps to the next colors every beat, 4 or 16 beats (or off).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Color drift</strong></td>
+<td>Colors slowly move through the palette.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Glow</strong></td>
+<td>A soft halo of light around every line.</td>
+</tr>
+<tr>
+<td>Mandala · Shapes</td>
+<td><strong>Shape mix</strong></td>
+<td>How shapes are spread over the rings: random per ring, the same on every ring, two alternating, or simple inside → complex outside.</td>
+</tr>
+<tr>
+<td><strong>Different symbol in every shape</strong></td>
+<td>For <strong>Runes</strong>, <strong>Alien glyphs</strong> and <strong>Code</strong>: every figure along a ring shows its own symbol, instead of one symbol repeated around the whole ring. (The ring is then no longer the same all the way round.)</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Petal width / length</strong></td>
+<td>Makes the shapes wider/narrower and longer/shorter.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Size variety</strong></td>
+<td>0 = every ring's shapes the same size, 1 = each ring different.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Double rings</strong></td>
+<td>How often a ring has twice as many, smaller shapes.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Circles between rings</strong></td>
+<td>How many thin circles separate the rings.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Shape brightness</strong></td>
+<td>How brightly the shapes are drawn. <strong>1</strong> (the default) = fully lit; <strong>0</strong> = no shapes at all, so only the dots (and any circles) are left. For twinkles alone on black, also set <strong>Circles between rings</strong> and <strong>Steady dots</strong> to 0, and turn up <strong>Highs → sparkle</strong>.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Steady dots</strong></td>
+<td>How many rings have dim dots between neighbouring shapes, shown all the time. 0 = none.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Dot sparkle</strong></td>
+<td>How brightly the dots between shapes (on every ring) twinkle with the highs. 0 = they don't twinkle. Highs → sparkle sets how much the highs count.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Sparkle: share per high hit</strong></td>
+<td>How the dots and petals sparkle with the highs (Highs → sparkle sets how bright). <strong>0</strong> (the default): each twinkles on its own, all brighter when the highs are loud, so a loud hi-hat or clap can light many at once. <strong>Above 0</strong>: each loud high hit (hi-hat, clap, cymbal) lights this share of them instead, right on the hit, a different random handful each time, so the sparkle stays scattered. Try 0.2.</td>
+</tr>
+<tr>
+<td>Mandala · Shape list</td>
+<td><em>(checkboxes)</em></td>
+<td>The 15 shapes rings may use: oval petal, diamond, circle, arch, chevron, triangle, lotus petal, wave, teardrop, rounded square, hexagon, three dots, plus generated <strong>Runes</strong> and <strong>Alien glyphs</strong> (a new symbol per ring on every morph) and <strong>Code</strong>: characters like falling sci-fi code, mostly Japanese katakana with some numbers (also a new one per ring on every morph; Line width makes their strokes bolder). A fresh start (Reset) ticks only <strong>Runes</strong>.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="sacred-geometry"><summary>Sacred geometry</summary><p>Classic sacred figures drawn as glowing lines, morphing into each other.</p>
+<p class="refsub">Basic settings (at the top of the Sacred geometry folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On</strong></td>
+<td>Shows the layer.</td>
+</tr>
+<tr>
+<td><strong>Opacity</strong></td>
+<td>How strongly the layer shows (0 = invisible).</td>
+</tr>
+<tr>
+<td><strong>Blend</strong></td>
+<td>How it mixes with the layers below: <strong>Add (glow)</strong> adds light (overlaps get brighter), <strong>Screen</strong> is softer, <strong>Lighten</strong> keeps the brightest, <strong>Normal</strong> covers what's below.</td>
+</tr>
+<tr>
+<td><strong>Palette</strong></td>
+<td>Its colors (built-in palettes, 🎲 Rando colors, your own palettes).</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>Zooms the pattern in or out.</td>
+</tr>
+<tr>
+<td><strong>Spin</strong></td>
+<td>Turning speed (negative = the other way, 0 = still).</td>
+</tr>
+<tr>
+<td><strong>Evolve speed</strong></td>
+<td>How quickly its shapes slowly change into new ones (also the speed of "Timer" changes).</td>
+</tr>
+<tr>
+<td><strong>Beat → punch</strong></td>
+<td>How hard this layer hits on each beat: thicker, brighter lines and a little growth.</td>
+</tr>
+<tr>
+<td><strong>Bass → glow</strong></td>
+<td>How much the bass makes it glow brighter.</td>
+</tr>
+<tr>
+<td><strong>Mids → spin</strong></td>
+<td>How much the mids add extra turning, in the direction <b>Spin</b> points (so the layer never rocks back and forth).</td>
+</tr>
+<tr>
+<td><strong>Highs → sparkle</strong></td>
+<td>How much the highs make single lines or particles twinkle.</td>
+</tr>
+</tbody>
+</table>
+<p class="refsub">Its own settings</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sacred geometry</td>
+<td><strong>Depth copies</strong></td>
+<td>The figure is drawn several times at growing sizes, so it fills the screen (1 = a single figure).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Copy spacing</strong></td>
+<td>How much bigger each copy is than the one inside it.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Zoom flow</strong></td>
+<td>The copies slowly grow outward forever, an endless zoom (negative = inward).</td>
+</tr>
+<tr>
+<td>Sacred · Rhythm</td>
+<td><strong>New figure</strong></td>
+<td>When it morphs to a new figure: timer, every 4/8/16/32 beats, or never (keeps the figure).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Morph duration (s)</strong></td>
+<td>How long the morph from one figure to the next takes.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Beat ripple</strong></td>
+<td>A wave of light travels from the small copies to the big ones on each beat.</td>
+</tr>
+<tr>
+<td>Sacred · Look</td>
+<td><strong>Line width (px)</strong></td>
+<td>Thickness of the lines.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Color by</strong></td>
+<td>Each <strong>copy</strong> its own color, <strong>around the circle</strong>, or <strong>along the lines</strong>.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Color drift</strong></td>
+<td>Colors slowly move through the palette.</td>
+</tr>
+<tr>
+<td>Sacred · Figures</td>
+<td><em>(checkboxes)</em></td>
+<td>Seed of Life, Flower of Life, Metatron's Cube, star polygons, whirling polygons, spirograph, rose curves, circle torus.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="orbits"><summary>Orbits</summary><p>AudiOrbits-style clouds of particles calculated from fractal "orbit" formulas. Several levels zoom outward, and
+each new level appearing in the center has a slightly changed shape.</p>
+<p class="refsub">Basic settings (at the top of the Orbits folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On</strong></td>
+<td>Shows the layer.</td>
+</tr>
+<tr>
+<td><strong>Opacity</strong></td>
+<td>How strongly the layer shows (0 = invisible).</td>
+</tr>
+<tr>
+<td><strong>Blend</strong></td>
+<td>How it mixes with the layers below: <strong>Add (glow)</strong> adds light (overlaps get brighter), <strong>Screen</strong> is softer, <strong>Lighten</strong> keeps the brightest, <strong>Normal</strong> covers what's below.</td>
+</tr>
+<tr>
+<td><strong>Palette</strong></td>
+<td>Its colors (built-in palettes, 🎲 Rando colors, your own palettes).</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>Zooms the pattern in or out.</td>
+</tr>
+<tr>
+<td><strong>Spin</strong></td>
+<td>Turning speed (negative = the other way, 0 = still).</td>
+</tr>
+<tr>
+<td><strong>Evolve speed</strong></td>
+<td>How quickly its shapes slowly change into new ones (also the speed of "Timer" changes).</td>
+</tr>
+<tr>
+<td><strong>Beat → punch</strong></td>
+<td>How hard this layer hits on each beat: thicker, brighter lines and a little growth.</td>
+</tr>
+<tr>
+<td><strong>Bass → glow</strong></td>
+<td>How much the bass makes it glow brighter.</td>
+</tr>
+<tr>
+<td><strong>Mids → spin</strong></td>
+<td>How much the mids add extra turning, in the direction <b>Spin</b> points (so the layer never rocks back and forth).</td>
+</tr>
+<tr>
+<td><strong>Highs → sparkle</strong></td>
+<td>How much the highs make single lines or particles twinkle.</td>
+</tr>
+</tbody>
+</table>
+<p class="refsub">Its own settings</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orbits</td>
+<td><strong>Particles per level</strong></td>
+<td>More particles = finer detail and smoother outlines, but more work for the computer.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Levels</strong></td>
+<td>How many clouds are nested inside each other.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Level spacing</strong></td>
+<td>How much bigger each level is than the one inside it.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Zoom flow</strong></td>
+<td>Levels fly outward (negative = inward).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Music speeds zoom</strong></td>
+<td>Louder, busier music makes the zoom faster.</td>
+</tr>
+<tr>
+<td>Orbits · Depth</td>
+<td><strong>3D fly-through</strong></td>
+<td>The levels sit at different distances and come toward you, speeding up as they get close (like AudiOrbits). The Dots style shows it best.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Level thickness (3D)</strong></td>
+<td>Each level becomes a thick slab of particles at slightly different distances, for real depth.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Fog (3D)</strong></td>
+<td>Far-away levels fade into the dark.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Tunnel (hole in the middle)</strong></td>
+<td>Pushes all particles outward, leaving an empty hole in the center (works in flat and 3D).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Spiral twist</strong></td>
+<td>Each level is turned a bit more than the one behind it, so they line up in a spiral (negative = the other way).</td>
+</tr>
+<tr>
+<td>Orbits · Rhythm</td>
+<td><strong>New shape</strong></td>
+<td>When the formula jumps to a new shape: every 8/16/32 beats, every 20 seconds, or never (it then only drifts slowly, at Evolve speed).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Morph duration (s)</strong></td>
+<td>How long the particles take to flow into the new shape.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Levels react to</strong></td>
+<td><strong>The whole sound</strong>: the bass drives all levels alike. <strong>Near: bass · far: highs</strong> (or the other way round): each level reacts to its own part of the sound, using <em>Bass → glow</em> as the amount.</td>
+</tr>
+<tr>
+<td>Orbits · Look</td>
+<td><strong>Style</strong></td>
+<td><strong>Outlines</strong> (default): clean lines around where particles crowd together. <strong>Dots</strong>: the separate particles. In a preset change or Rando change the two crossfade over the transition: the dots fade out as the outlines fade in (or the other way round).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Outline smoothness</strong></td>
+<td>Higher = rounder, calmer lines; lower = more detail.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Outline tightness</strong></td>
+<td>Higher = lines hug only the densest parts.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Geometric facets (0 = smooth)</strong></td>
+<td>Draws the outlines as straight edges, like a cut crystal, instead of round curves. Low numbers (3–6) = big bold facets; higher = smaller, busier facets. The facets travel with each cloud.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Outline width (px)</strong></td>
+<td>Thickness of the outlines.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Dot size (px)</strong></td>
+<td>Size of each particle (Dots style).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Brightness</strong></td>
+<td>Overall brightness of the clouds.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Color by</strong></td>
+<td>Each <strong>level</strong> its own color, by <strong>distance from center</strong>, <strong>along the orbit</strong>, by <strong>loudness</strong> (quiet = start of the palette, loud = further along), or <strong>next color on each beat</strong>.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Color drift</strong></td>
+<td>Colors slowly move through the palette.</td>
+</tr>
+<tr>
+<td>Orbits · Formulas</td>
+<td><em>(checkboxes)</em></td>
+<td>Which families of shapes the clouds may take (see below). Ticking one shows it right away; none ticked = all of them.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The orbit formulas, by how they look.</strong> Each formula is a recipe that scatters particles; the recipe's numbers
+are picked at random for every new shape, so each formula gives a whole family of related shapes. The differences
+show best with <em>Style: Dots</em> (outlines smooth them out; <em>Geometric facets</em> sharpens them again).</p>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Usually looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bubble lace</strong></td>
+<td>Lace full of round holes, like soap bubbles (the classic AudiOrbits look).</td>
+</tr>
+<tr>
+<td><strong>Lace frame</strong></td>
+<td>A wide fuzzy ring of lace around a rounded square hole.</td>
+</tr>
+<tr>
+<td><strong>Four-fold lattice</strong></td>
+<td>A square lattice of holes with four-way symmetry.</td>
+</tr>
+<tr>
+<td><strong>Foam disc</strong></td>
+<td>A soft disc of fine foam.</td>
+</tr>
+<tr>
+<td><strong>Fuzzy square</strong></td>
+<td>A square frame with a soft, furry edge.</td>
+</tr>
+<tr>
+<td><strong>Silk ribbons</strong></td>
+<td>Swooping, overlapping ribbons, like silk in the wind.</td>
+</tr>
+<tr>
+<td><strong>Draped cloth</strong></td>
+<td>Folded sheets of fabric.</td>
+</tr>
+<tr>
+<td><strong>Starfish</strong></td>
+<td>A spiky star with curling arms.</td>
+</tr>
+<tr>
+<td><strong>Starburst rays</strong></td>
+<td>Thin straight rays shooting out of a bright core.</td>
+</tr>
+<tr>
+<td><strong>Compass star</strong></td>
+<td>A four-pointed star made of curved lines.</td>
+</tr>
+<tr>
+<td><strong>Window cross</strong></td>
+<td>A cross with a small window grid in the middle.</td>
+</tr>
+<tr>
+<td><strong>Four-leaf loops</strong></td>
+<td>Loops of lines forming four arms.</td>
+</tr>
+<tr>
+<td><strong>Nested diamonds</strong></td>
+<td>Straight lines forming diamonds inside diamonds: the most geometric one.</td>
+</tr>
+<tr>
+<td><strong>Whirlpool</strong></td>
+<td>Dots swirling into the center.</td>
+</tr>
+<tr>
+<td><strong>Galaxy spiral</strong></td>
+<td>A spiral galaxy with curved arms.</td>
+</tr>
+<tr>
+<td><strong>Single ring</strong></td>
+<td>One clean circle.</td>
+</tr>
+<tr>
+<td><strong>Scattered loops</strong></td>
+<td>Little loops and blobs scattered around.</td>
+</tr>
+<tr>
+<td><strong>Scattered sparks</strong></td>
+<td>Small squiggles spread out in a square.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="tunnel"><summary>Tunnel</summary><p>An endless tunnel: rings rush out from the center forever, as if flying down a tube. With a twist it becomes a
+vortex. On every beat it rushes forward a little.</p>
+<p class="refsub">Basic settings (at the top of the Tunnel folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On</strong></td>
+<td>Shows the layer.</td>
+</tr>
+<tr>
+<td><strong>Opacity</strong></td>
+<td>How strongly the layer shows (0 = invisible).</td>
+</tr>
+<tr>
+<td><strong>Blend</strong></td>
+<td>How it mixes with the layers below: <strong>Add (glow)</strong> adds light (overlaps get brighter), <strong>Screen</strong> is softer, <strong>Lighten</strong> keeps the brightest, <strong>Normal</strong> covers what's below.</td>
+</tr>
+<tr>
+<td><strong>Palette</strong></td>
+<td>Its colors (built-in palettes, 🎲 Rando colors, your own palettes).</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>Zooms the pattern in or out.</td>
+</tr>
+<tr>
+<td><strong>Spin</strong></td>
+<td>Turning speed (negative = the other way, 0 = still).</td>
+</tr>
+<tr>
+<td><strong>Evolve speed</strong></td>
+<td>How quickly its shapes slowly change into new ones (also the speed of "Timer" changes).</td>
+</tr>
+<tr>
+<td><strong>Beat → punch</strong></td>
+<td>How hard this layer hits on each beat: thicker, brighter lines and a little growth, and the tunnel rushes forward.</td>
+</tr>
+<tr>
+<td><strong>Bass → glow</strong></td>
+<td>How much the bass makes it glow brighter.</td>
+</tr>
+<tr>
+<td><strong>Mids → spin</strong></td>
+<td>How much the mids add extra turning, in the direction <b>Spin</b> points (so the layer never rocks back and forth).</td>
+</tr>
+<tr>
+<td><strong>Highs → sparkle</strong></td>
+<td>How much the highs make single lines or particles twinkle.</td>
+</tr>
+</tbody>
+</table>
+<p class="refsub">Its own settings</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ring shape</strong></td>
+<td><strong>Circles</strong>, <strong>Polygons</strong> or <strong>Stars</strong>.</td>
+</tr>
+<tr>
+<td><strong>Corners</strong></td>
+<td>Corners of the polygons and stars (3–12).</td>
+</tr>
+<tr>
+<td><strong>Rings</strong></td>
+<td>How tightly the rings are packed.</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td>How fast you fly in (negative = backwards).</td>
+</tr>
+<tr>
+<td><strong>Music speeds it up</strong></td>
+<td>Louder music flies faster.</td>
+</tr>
+<tr>
+<td><strong>Vortex twist</strong></td>
+<td>Rings turn more the deeper they are, twisting the tunnel into a spiral. <em>Evolve speed</em> makes the twist sway.</td>
+</tr>
+<tr>
+<td><strong>Spokes</strong></td>
+<td>Straight lines from the center (0 = none).</td>
+</tr>
+<tr>
+<td><strong>Dashes per ring</strong></td>
+<td>Breaks the rings into dashes (0 = solid).</td>
+</tr>
+<tr>
+<td><strong>Dim toward the center</strong></td>
+<td>How much the far end of the tunnel (the middle) dims, for depth.</td>
+</tr>
+</tbody>
+</table>
+<p class="refsub">Look (in the Tunnel · Look folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Line width (px)</strong></td>
+<td>Thickness of the lines (bass and beats thicken them).</td>
+</tr>
+<tr>
+<td><strong>Color by</strong></td>
+<td>Along the pattern (each <strong>ring</strong> its own color), by <strong>distance from center</strong>, by <strong>loudness</strong> (louder = further along the palette), or <strong>next color on each beat</strong>.</td>
+</tr>
+<tr>
+<td><strong>Color drift</strong></td>
+<td>Colors slowly move through the palette.</td>
+</tr>
+<tr>
+<td><strong>Color direction</strong></td>
+<td>Which way Color drift and <strong>next color on each beat</strong> move the colors along the rings: <strong>Inward</strong> (the default) = toward the center, away from you; <strong>Outward</strong> = from the center toward you. The rings themselves keep moving the way Speed says.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="ref" id="laser-rays"><summary>Laser rays</summary><p>Thin, bright beams shooting out from the center, sweeping like a laser show. Mostly
+black.</p>
+<p class="refsub">Basic settings (at the top of the Laser rays folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On</strong></td>
+<td>Shows the layer.</td>
+</tr>
+<tr>
+<td><strong>Opacity</strong></td>
+<td>How strongly the layer shows (0 = invisible).</td>
+</tr>
+<tr>
+<td><strong>Blend</strong></td>
+<td>How it mixes with the layers below: <strong>Add (glow)</strong> adds light (overlaps get brighter), <strong>Screen</strong> is softer, <strong>Lighten</strong> keeps the brightest, <strong>Normal</strong> covers what's below.</td>
+</tr>
+<tr>
+<td><strong>Palette</strong></td>
+<td>Its colors (built-in palettes, 🎲 Rando colors, your own palettes).</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>Zooms the pattern in or out.</td>
+</tr>
+<tr>
+<td><strong>Spin</strong></td>
+<td>Turning speed (negative = the other way, 0 = still).</td>
+</tr>
+<tr>
+<td><strong>Evolve speed</strong></td>
+<td>How quickly its shapes slowly change into new ones (also the speed of "Timer" changes).</td>
+</tr>
+<tr>
+<td><strong>Beat → punch</strong></td>
+<td>How hard this layer hits on each beat: thicker, brighter lines and a little growth.</td>
+</tr>
+<tr>
+<td><strong>Bass → glow</strong></td>
+<td>How much the bass makes it glow brighter.</td>
+</tr>
+<tr>
+<td><strong>Mids → spin</strong></td>
+<td>How much the mids add extra turning, in the direction <b>Spin</b> points (so the layer never rocks back and forth).</td>
+</tr>
+<tr>
+<td><strong>Highs → sparkle</strong></td>
+<td>How much the highs make single lines or particles twinkle.</td>
+</tr>
+</tbody>
+</table>
+<p class="refsub">Its own settings</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Beams</strong></td>
+<td>How many beams (1–32).</td>
+</tr>
+<tr>
+<td><strong>Fans</strong></td>
+<td>The beams are split into this many fans pointing different ways (2 = up and down).</td>
+</tr>
+<tr>
+<td><strong>Fan width</strong></td>
+<td>1 = beams spread evenly all round; lower = each fan bunches its beams together.</td>
+</tr>
+<tr>
+<td><strong>Sweep</strong> / <strong>Sweep speed</strong></td>
+<td>Beams swing back and forth like scissors (the mids speed them up).</td>
+</tr>
+<tr>
+<td><strong>New pattern</strong></td>
+<td>Every few beats, every beam jumps to a new random angle: never, every 1/2/4/8 beats.</td>
+</tr>
+<tr>
+<td><strong>New pattern: scatter</strong></td>
+<td>How far the beams jump.</td>
+</tr>
+<tr>
+<td><strong>Haze glow</strong></td>
+<td>A soft glow around each beam, like a laser in haze.</td>
+</tr>
+<tr>
+<td><strong>Start gap</strong></td>
+<td>Beams start this far from the center.</td>
+</tr>
+<tr>
+<td><em>Highs → sparkle</em></td>
+<td>Makes beams flicker with the highs.</td>
+</tr>
+</tbody>
+</table>
+<p class="refsub">Look (in the Laser rays · Look folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Line width (px)</strong></td>
+<td>Thickness of the lines (bass and beats thicken them).</td>
+</tr>
+<tr>
+<td><strong>Color by</strong></td>
+<td>Along the pattern (each <strong>beam</strong> its own color), by <strong>distance from center</strong>, by <strong>loudness</strong> (louder = further along the palette), or <strong>next color on each beat</strong>.</td>
+</tr>
+<tr>
+<td><strong>Color drift</strong></td>
+<td>Colors slowly move through the palette.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="ref" id="flow-lines"><summary>Flow lines</summary><p>Lines of light streaming out from the center, bent by a slowly changing current, with pulses of light travelling
+outward along them. <em>Evolve speed</em> is how fast the current changes.</p>
+<p class="refsub">Basic settings (at the top of the Flow lines folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On</strong></td>
+<td>Shows the layer.</td>
+</tr>
+<tr>
+<td><strong>Opacity</strong></td>
+<td>How strongly the layer shows (0 = invisible).</td>
+</tr>
+<tr>
+<td><strong>Blend</strong></td>
+<td>How it mixes with the layers below: <strong>Add (glow)</strong> adds light (overlaps get brighter), <strong>Screen</strong> is softer, <strong>Lighten</strong> keeps the brightest, <strong>Normal</strong> covers what's below.</td>
+</tr>
+<tr>
+<td><strong>Palette</strong></td>
+<td>Its colors (built-in palettes, 🎲 Rando colors, your own palettes).</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>Zooms the pattern in or out.</td>
+</tr>
+<tr>
+<td><strong>Spin</strong></td>
+<td>Turning speed (negative = the other way, 0 = still).</td>
+</tr>
+<tr>
+<td><strong>Evolve speed</strong></td>
+<td>How quickly its shapes slowly change into new ones (also the speed of "Timer" changes).</td>
+</tr>
+<tr>
+<td><strong>Beat → punch</strong></td>
+<td>How hard this layer hits on each beat: thicker, brighter lines and a little growth, and a pulse of light travels out along the lines.</td>
+</tr>
+<tr>
+<td><strong>Bass → glow</strong></td>
+<td>How much the bass makes it glow brighter.</td>
+</tr>
+<tr>
+<td><strong>Mids → spin</strong></td>
+<td>How much the mids add extra turning, in the direction <b>Spin</b> points (so the layer never rocks back and forth).</td>
+</tr>
+<tr>
+<td><strong>Highs → sparkle</strong></td>
+<td>How much the highs make single lines or particles twinkle.</td>
+</tr>
+</tbody>
+</table>
+<p class="refsub">Its own settings</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lines</strong></td>
+<td>How many lines around the circle.</td>
+</tr>
+<tr>
+<td><strong>Waviness</strong></td>
+<td>How much the current bends them (the bass adds more).</td>
+</tr>
+<tr>
+<td><strong>Turbulence</strong></td>
+<td>Bigger = smaller, busier swirls in the current.</td>
+</tr>
+<tr>
+<td><strong>Swirl</strong></td>
+<td>Bends all lines into a spiral (negative = the other way).</td>
+</tr>
+<tr>
+<td><strong>Light pulses</strong></td>
+<td>How strongly light travels along the lines (0 = steady lines).</td>
+</tr>
+<tr>
+<td><strong>Pulse speed</strong></td>
+<td>How fast the pulses travel (music and beats push them).</td>
+</tr>
+</tbody>
+</table>
+<p class="refsub">Look (in the Flow lines · Look folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Line width (px)</strong></td>
+<td>Thickness of the lines (bass and beats thicken them).</td>
+</tr>
+<tr>
+<td><strong>Color by</strong></td>
+<td>Along the pattern (each <strong>line</strong> its own color), by <strong>distance from center</strong>, by <strong>loudness</strong> (louder = further along the palette), or <strong>next color on each beat</strong>.</td>
+</tr>
+<tr>
+<td><strong>Color drift</strong></td>
+<td>Colors slowly move through the palette.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="ref" id="fractal-zoom"><summary>Fractal zoom</summary><p>Fractals drawn as a crisp line of light along their infinitely detailed edge, black inside.</p>
+<p class="refsub">Basic settings (at the top of the Fractal zoom folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On</strong></td>
+<td>Shows the layer.</td>
+</tr>
+<tr>
+<td><strong>Opacity</strong></td>
+<td>How strongly the layer shows (0 = invisible).</td>
+</tr>
+<tr>
+<td><strong>Blend</strong></td>
+<td>How it mixes with the layers below: <strong>Add (glow)</strong> adds light (overlaps get brighter), <strong>Screen</strong> is softer, <strong>Lighten</strong> keeps the brightest, <strong>Normal</strong> covers what's below.</td>
+</tr>
+<tr>
+<td><strong>Palette</strong></td>
+<td>Its colors (built-in palettes, 🎲 Rando colors, your own palettes).</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>Zooms the pattern in or out.</td>
+</tr>
+<tr>
+<td><strong>Spin</strong></td>
+<td>Turning speed (negative = the other way, 0 = still).</td>
+</tr>
+<tr>
+<td><strong>Julia morph speed</strong></td>
+<td>How quickly the <strong>Julia</strong> shape slowly morphs (0 holds it still). The other fractals don't use it.</td>
+</tr>
+<tr>
+<td><strong>Beat → punch</strong></td>
+<td>How hard this layer hits on each beat: thicker, brighter lines and a little growth.</td>
+</tr>
+<tr>
+<td><strong>Bass → glow</strong></td>
+<td>How much the bass makes it glow brighter.</td>
+</tr>
+<tr>
+<td><strong>Mids → spin</strong></td>
+<td>How much the mids add extra turning, in the direction <b>Spin</b> points (so the layer never rocks back and forth).</td>
+</tr>
+<tr>
+<td><strong>Highs → sparkle</strong></td>
+<td>How much the highs make single lines or particles twinkle.</td>
+</tr>
+</tbody>
+</table>
+<p class="refsub">Its own settings</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fractal</strong></td>
+<td><strong>Julia (morphing shape)</strong>: a shape that slowly morphs (<em>Julia morph speed</em>: 0 holds the shape still; 1 morphs about 12 times faster than the default 0.08) and breathes with the bass. <strong>Mandelbrot dive</strong>: a deep zoom (about 1,000,000×) into one of several beautiful spots of the famous Mandelbrot set, then back out to the whole set, a smooth glide to another spot, and in again: no cuts.</td>
+</tr>
+<tr>
+<td><strong>Zoom speed</strong></td>
+<td>How fast it zooms (the dive speeds up with the music).</td>
+</tr>
+<tr>
+<td><strong>Detail</strong></td>
+<td>Finer detail at the edges (more work for the graphics card; lower it if things slow down). The dive raises it automatically as it goes deeper.</td>
+</tr>
+<tr>
+<td><strong>Inner glow</strong></td>
+<td>A soft glow around the edge.</td>
+</tr>
+</tbody>
+</table>
+<p class="refsub">Look (in the Fractal zoom · Look folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Line width (px)</strong></td>
+<td>Thickness of the lines (bass and beats thicken them).</td>
+</tr>
+<tr>
+<td><strong>Color by</strong></td>
+<td>Along the pattern (by the fractal's <strong>depth</strong>), by <strong>distance from center</strong>, by <strong>loudness</strong> (louder = further along the palette), or <strong>next color on each beat</strong>.</td>
+</tr>
+<tr>
+<td><strong>Color drift</strong></td>
+<td>Colors slowly move through the palette.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="ref" id="caustics"><summary>Caustics</summary><p>The shimmering net of light lines on the bottom of a swimming pool, where the wavy water surface focuses sunlight:
+crisp curving lines of light on black, brightest at the knots where lines meet. It's made from slowly wandering
+"cells" (the light lines are where two cells meet), not a water simulation.</p>
+<p class="refsub">Basic settings (at the top of the Caustics folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On</strong></td>
+<td>Shows the layer.</td>
+</tr>
+<tr>
+<td><strong>Opacity</strong></td>
+<td>How strongly the layer shows (0 = invisible).</td>
+</tr>
+<tr>
+<td><strong>Blend</strong></td>
+<td>How it mixes with the layers below: <strong>Add (glow)</strong> adds light (overlaps get brighter), <strong>Screen</strong> is softer, <strong>Lighten</strong> keeps the brightest, <strong>Normal</strong> covers what's below.</td>
+</tr>
+<tr>
+<td><strong>Palette</strong></td>
+<td>Its colors (built-in palettes, 🎲 Rando colors, your own palettes).</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>Zooms the pattern in or out.</td>
+</tr>
+<tr>
+<td><strong>Spin</strong></td>
+<td>Turning speed (negative = the other way, 0 = still).</td>
+</tr>
+<tr>
+<td><strong>Evolve speed</strong></td>
+<td>How quickly its shapes slowly change into new ones (also the speed of "Timer" changes).</td>
+</tr>
+<tr>
+<td><strong>Beat → punch</strong></td>
+<td>How hard each beat hits overall (here 0–2, 1 = the usual amount): the lines get brighter and thicker, and <strong>Beat swell</strong> / <strong>Beat flare</strong> (below) set how much of that hit is a burst outward and how much a flash. The rings also get a small push along their flow.</td>
+</tr>
+<tr>
+<td><strong>Bass → glow</strong></td>
+<td>How much the bass makes it glow brighter.</td>
+</tr>
+<tr>
+<td><strong>Mids → spin</strong></td>
+<td>How much the mids add extra turning, in the direction <b>Spin</b> points. Starts at 0 here, so the rings only turn when you set <strong>Spin</strong> (or raise Mids → spin).</td>
+</tr>
+<tr>
+<td><strong>Highs → sparkle</strong></td>
+<td>How much the highs make single lines or particles twinkle.</td>
+</tr>
+</tbody>
+</table>
+<p class="refsub">Its own settings</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Style</strong></td>
+<td><strong>Rings from the center</strong>: a ring-shaped net around the center whose cells grow toward the edges and flow outward (it joins up seamlessly all the way round). <strong>Pool floor</strong>: a flat net over the whole screen. For symmetry, add the <strong>Kaleidoscope</strong> or <strong>Mirror</strong> effect (Rando always does).</td>
+</tr>
+<tr>
+<td><strong>Cells</strong></td>
+<td>Low = a few big loops of light, high = a fine net.</td>
+</tr>
+<tr>
+<td><strong>Wobble</strong> / <strong>Shimmer speed</strong></td>
+<td>How far the light wanders, and how fast (the mids speed it up).</td>
+</tr>
+<tr>
+<td><strong>Flow outward (rings)</strong></td>
+<td>The net flows outward (negative = inward).</td>
+</tr>
+<tr>
+<td><strong>Waviness</strong></td>
+<td>How much the lines curve (the bass adds more).</td>
+</tr>
+<tr>
+<td><strong>Fine net</strong></td>
+<td>A finer, dimmer net in between, for depth. It costs about half as much again, so it's off (0) by default.</td>
+</tr>
+<tr>
+<td><strong>Glow</strong></td>
+<td>A soft glow along the lines and knots.</td>
+</tr>
+<tr>
+<td><strong>Beat swell</strong></td>
+<td>How much the net bursts outward on each beat (a quick zoom around the center). 1 = the usual amount, up to 2.</td>
+</tr>
+<tr>
+<td><strong>Beat flare</strong></td>
+<td>How much the lines, knots and glow flash on each beat. 1 = the usual amount, up to 2.</td>
+</tr>
+</tbody>
+</table>
+<p class="refsub">Look (in the Caustics · Look folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Line width (px)</strong></td>
+<td>Thickness of the lines (bass and beats thicken them).</td>
+</tr>
+<tr>
+<td><strong>Color by</strong></td>
+<td><strong>Each cell its own color</strong>, <strong>rings</strong> (bands of color flowing outward with the net), <strong>around the circle</strong>, <strong>knots and lines</strong> (the bright knots in one color, the lines between them in another), by <strong>distance from center</strong>, by <strong>loudness</strong> (louder = further along the palette), or <strong>next color on each beat</strong>.</td>
+</tr>
+<tr>
+<td><strong>Color drift</strong></td>
+<td>Colors slowly move through the palette.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="ref" id="rune-ribbons"><summary>Rune ribbons</summary><p>Glowing ribbons that curl out of the center, covered in runes that flow outward. The runes grow as they come out, as if they were flying toward you, and each ribbon slowly turns over as it travels: it narrows to an edge, then shows its back (with the runes mirrored). The runes are the same family of symbols as the Mandala's runes, standing the same way (stem pointing outward); every one is different, and they keep changing into new ones on the beat. Still being tried out: Rando doesn't switch it on by itself yet, and no built-in preset uses it.</p>
+<p class="refsub">Basic settings (at the top of the Rune ribbons folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On, Opacity, Blend, Palette, Size, Spin</strong></td>
+<td>As on the other layers (see <a href="#tunnel">Tunnel</a>). Spin starts at 0 here: turning a spiral makes it look as if it flows in or out, which mixes up the two speeds below.</td>
+</tr>
+<tr>
+<td><strong>Snaking changes</strong></td>
+<td>How quickly the snaking of each ribbon grows and shrinks (in place: it doesn't move the ribbons along).</td>
+</tr>
+<tr>
+<td><strong>Beat → punch, Bass → glow, Mids → spin, Highs → sparkle</strong></td>
+<td>How much each part of the music drives the layer: beats flash the runes and give the flow a short rush, bass makes the lines thicker and brighter, mids turn the whole layer, highs make single runes twinkle. Mids → spin starts at 0 here (it only turns the layer while Spin is on).</td>
+</tr>
+<tr>
+<td><strong>Ribbons</strong></td>
+<td>How many ribbons come out of the center (1–12).</td>
+</tr>
+<tr>
+<td><strong>Ribbon width</strong></td>
+<td>How wide each ribbon is. Ribbons get wider as they come out, like everything coming closer.</td>
+</tr>
+<tr>
+<td><strong>Curl (spiral)</strong></td>
+<td>How much the ribbons spiral around the center (negative = the other way, 0 = straight out).</td>
+</tr>
+<tr>
+<td><strong>Snaking</strong></td>
+<td>How much the ribbons wave from side to side.</td>
+</tr>
+<tr>
+<td><strong>Roll (turning over)</strong></td>
+<td>How often a ribbon turns over as it travels. 0 = always facing you.</td>
+</tr>
+<tr>
+<td><strong>Rune speed (negative = inward)</strong></td>
+<td>How fast the runes travel along the ribbons, outward (negative = inward, 0 = they stand still on the ribbon).</td>
+</tr>
+<tr>
+<td><strong>Ribbon speed (negative = inward)</strong></td>
+<td>How fast the ribbons themselves move outward: the places where they turn over and the snaking waves. Nothing else moves them along, so at 0 the ribbons hold still. When it differs from Rune speed, the runes slide along the ribbons; at the same speed they move together, as if printed on them. Both speeds go from −24 to 24 (faster than 4 is a rush; Rando keeps to ±4).</td>
+</tr>
+<tr>
+<td><strong>Music speeds them up</strong></td>
+<td>How much louder music makes the runes and ribbons move faster, each in the direction it is already moving: inward ones rush further inward, outward ones further outward (beats also give both a short rush the same way).</td>
+</tr>
+<tr>
+<td><strong>Runes</strong></td>
+<td>How many runes fit along a ribbon (more = smaller runes, closer together).</td>
+</tr>
+<tr>
+<td><strong>Symbols</strong></td>
+<td>What's written on the ribbons: <strong>Runes</strong>, <strong>Code</strong> (characters like falling sci-fi code: mostly Japanese katakana, with some numbers) or <strong>Both, mixed</strong> (about half of each).</td>
+</tr>
+<tr>
+<td><strong>Strokes per rune</strong></td>
+<td>How many lines each rune has besides its stem (more = busier symbols).</td>
+</tr>
+<tr>
+<td><strong>New runes every … beats (0 = never)</strong></td>
+<td>Each rune changes into a new symbol every this many beats. They take turns, so only a few change at a time.</td>
+</tr>
+<tr>
+<td><strong>Beat → ribbon movement</strong></td>
+<td>On each beat (on top of <strong>Beat → punch</strong>) the ribbons themselves swell wider, jolt sideways and twist their spiral a little tighter, then spring back. 0 = only the runes react to the beat; up to 2.</td>
+</tr>
+<tr>
+<td><strong>Dim toward the center</strong></td>
+<td>How much the ribbons fade far away, near the center (0 = just as bright as near ones).</td>
+</tr>
+<tr>
+<td><strong>Start away from the center</strong></td>
+<td>Leaves a gap in the middle: the ribbons fade in this far out. 0 (the default) = they come out of the very center.</td>
+</tr>
+<tr>
+<td><strong>Focus in the distance</strong></td>
+<td>1 (the default) = far-away runes stay as sharp as near ones: their lines and glow get thinner as they get smaller, until they are only a few pixels big. Lower = far runes go soft and glowy, like a camera focused on what is near.</td>
+</tr>
+</tbody>
+</table>
+<p class="refsub">Look (in the Rune ribbons · Look folder)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Line width (px)</strong></td>
+<td>Thickness of the rune lines (bass and beats thicken them).</td>
+</tr>
+<tr>
+<td><strong>Color by</strong></td>
+<td><strong>Each rune its own color</strong> (going outward along each ribbon, every rune takes the next color in the palette's order, then it starts again; each ribbon starts on a different color; a rune keeps its color when it changes into a new symbol, and the ribbon outlines fade gently through the palette), <strong>each ribbon its own color</strong> (a ribbon, its runes and its outline all in one palette color, going through the palette ribbon by ribbon), by <strong>distance from center</strong>, by <strong>loudness</strong>, or <strong>next color on each beat</strong>.</td>
+</tr>
+<tr>
+<td><strong>Color drift</strong></td>
+<td>Colors slowly move through the palette.</td>
+</tr>
+<tr>
+<td><strong>Rune brightness</strong></td>
+<td>How bright the runes are, their glow and sparkles included. Turn it down to 0 for ribbons with no runes on them.</td>
+</tr>
+<tr>
+<td><strong>Rune glow</strong></td>
+<td>A soft glow around each rune.</td>
+</tr>
+<tr>
+<td><strong>Ribbon edges</strong></td>
+<td>How bright the thin outline of each ribbon is (0 = runes only).</td>
+</tr>
+<tr>
+<td><strong>Ribbon fill</strong></td>
+<td>A faint glow filling the ribbon between its edges. Keep it low: big soft areas wash out the black.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="ref" id="shadow-and-shadow-2"><summary>Shadow and Shadow 2</summary><p>Shifting black geometric patterns laid over all the other layers. They only take light away, carving dark shapes
+out of the picture. They are drawn after the effects, so they stay crisp (no trails, glow or color fringes).</p>
+<p>There are two separate shadow layers, <strong>Shadow</strong> and <strong>Shadow 2</strong>, with the same settings. Where they overlap,
+their darkening adds up: two 50% shadows on top of each other leave 25% of the light. Shadow 2 starts off; by default
+it is mirrored, spins the other way, is 60% dark and changes halfway between Shadow 1's changes. It also never picks
+the pattern Shadow 1 is showing (when enough patterns are ticked).</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shadow</td>
+<td><strong>On</strong></td>
+<td>Shows this shadow.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Coverage</strong></td>
+<td>How much of the screen is dark.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Soft edges</strong></td>
+<td>0 = sharp edges, higher = soft, blurry edges.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Darkness</strong></td>
+<td>1 = fully black; lower lets some light through.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Symmetry</strong></td>
+<td>How many times the pattern repeats around the circle.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Size</strong></td>
+<td>Zooms the pattern in or out.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Spin</strong></td>
+<td>Turning speed (negative = clockwise, positive = counter-clockwise).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Drift</strong></td>
+<td>Slow movement inside the pattern: rings move outward, grids slide, waves shimmer (negative = the other way).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Change pattern</strong></td>
+<td>When it morphs to another pattern: timer (Evolve speed), every 8/16/32 beats, or never (keeps the pattern).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Change offset</strong></td>
+<td>Moves the change to later in each beat group (0.5 = halfway), so the two shadows don't change at the same moment.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Evolve speed</strong></td>
+<td>Speed of the "Timer" pattern changes.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Mirror (flip left/right)</strong></td>
+<td>Flips the shapes, so spirals curl and points lean the other way.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Follow Mirror / Kaleidoscope</strong></td>
+<td>The shadow gets the same folds as the Mirror and Kaleidoscope effects (when those apply to All layers), so the whole picture stays symmetric.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Invert</strong></td>
+<td>Swaps which parts are dark. Normally the pattern's shapes are the shadows and light passes between them. With Invert on, light <strong>only</strong> passes through the shapes (like windows) and everything between them goes dark. Coverage then works the other way round: higher = bigger windows = more light. On a beat, the windows open up a little.</td>
+</tr>
+<tr>
+<td>Shadow · Patterns</td>
+<td><em>(checkboxes)</em></td>
+<td>Spiral, polar checkerboard, twisted checkerboard, sunflower lattice, flower rings, zigzag rays, rosette, Flower of Life. Sharp-line patterns (the only ones ticked on a fresh start; built-in presets keep their own choice): <strong>Polygon web</strong> (spokes and nested many-sided rings), <strong>Shards</strong> (a sharp checkerboard of rings and slices; bass shears it), <strong>Spiral mesh</strong> (spokes crossed by spirals both ways), <strong>Diamond rings</strong> (two zigzag star outlines crossing into rings of diamond chains) and <strong>Chevrons</strong> (rows of sharp V arrowheads pointing outward in each slice, like a snowflake). With an even <strong>Symmetry</strong> they're all left-right symmetric. For the line patterns, <strong>Coverage</strong> sets the line thickness (lower = finer). With <strong>Invert</strong> on, only the lines let light through: crisp lines of light.</td>
+</tr>
+<tr>
+<td>(every preset change)</td>
+<td><em>Lining up</em></td>
+<td>A shadow keeps turning and drifting as long as Runelight runs, so it would otherwise end up wherever its history left it. On every preset change both shadows glide (during the transition, the shortest way round) onto a fresh starting position that follows the new preset's own Spin, Drift and Beat step. So a preset's shadows look the same every time it plays, and two shadows with identical settings and the same pattern lie exactly on top of each other. (With several patterns ticked, Shadow 2 deliberately picks a different pattern from Shadow 1.)</td>
+</tr>
+<tr>
+<td>Shadow · Trails</td>
+<td><strong>Trails</strong> + <strong>Trail length</strong>, <strong>Trail zoom</strong>, <strong>Trail turn</strong></td>
+<td>The shadow's own trails: its dark shapes leave fading dark trails as they move (like the Tracers effect, but only for this shadow, so Tracers stays free for the picture). Zoom makes the trails flow outward (or inward when negative), Turn makes them swirl. With Trails on, the shadow is laid over the finished picture as the very last step, after every effect.</td>
+</tr>
+<tr>
+<td>Shadow · Music</td>
+<td><strong>Beat opening</strong></td>
+<td>On each beat the shadows briefly pull back, so light bursts through.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Beat step</strong></td>
+<td>The pattern snaps round by one segment: off, every 1, 2 or 4 beats.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Bass → shape</strong></td>
+<td>Bass reshapes the pattern: spirals tighten, petals deepen, circles grow.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Mids → warp</strong></td>
+<td>Mids bend and sway the pattern.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Highs → lace edges</strong></td>
+<td>Highs add fine lace-like ripples to the shadow edges.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Spectrum</strong></td>
+<td>Shadows get thinner or thicker at different distances from the center, following the sound.</td>
+</tr>
+</tbody>
+</table></details>
+<h3 class="refgroup">Effects</h3>
+<p>Effects change the finished picture. Each has its own folder, starts off, and has an <strong>On</strong> box. They run in this
+order (each works on the result of the ones before): Echo, Tracers, Color cycling, Loudness color,
+Shatter, Lensing, Kick shockwave, Bloom, Beat fade, the Hotspot guard (see Setup), and last of all Kaleidoscope and
+Mirror. So with a Kaleidoscope or Mirror on, the whole picture is symmetric: turning trails, echo copies, warps and swirls
+are folded too.</p>
+<p><strong>Applies to</strong> (every effect): <strong>All layers</strong>, or just one pattern layer, for example trails on the orbits only. The shadows are never changed by these effects (but see <em>Follow Mirror / Kaleidoscope</em> above); each shadow has its own <em>Trails</em> instead.</p>
+<details class="ref" id="kaleidoscope"><summary>Kaleidoscope</summary><p>Copies one slice of the picture around the center, like a real kaleidoscope. The first seam between slices runs from
+the center straight up, so with <strong>Reflect alternate</strong> on and an <strong>even</strong> number of facets, the left and right halves of
+the screen mirror each other. (Odd numbers always leave one hard seam at the top, so they can't be mirror images.)</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Facets</strong></td>
+<td>How many slices (2–32).</td>
+</tr>
+<tr>
+<td><strong>Reflect alternate</strong></td>
+<td>Flips every other slice so neighbours meet like real mirrors (no hard seams).</td>
+</tr>
+<tr>
+<td><strong>Slice drift</strong></td>
+<td>Slowly changes which part of the picture is copied, so the pattern keeps evolving.</td>
+</tr>
+<tr>
+<td><strong>Zoom</strong></td>
+<td>Zooms the copied slice in or out.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="mirror"><summary>Mirror</summary><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Direction</strong></td>
+<td><strong>Left ↔ right</strong> or <strong>Both</strong> (left ↔ right and top ↔ bottom: 4 quarters). The mirror lines go through the pattern center.</td>
+</tr>
+<tr>
+<td><strong>Use other half</strong></td>
+<td>Copies from the other half instead (e.g. right onto left). With the center moved up, top ↔ bottom copies from the bigger lower half.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="echo"><summary>Echo</summary><p>Faded ghost copies of the picture, nested inside (or around) it and turned.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Copies</strong></td>
+<td>How many copies (1–4).</td>
+</tr>
+<tr>
+<td><strong>Copy size</strong></td>
+<td>Size of each copy compared to the one before (below 1 = nested inside, above 1 = around the outside). Smaller copies still reach the edges of the screen: past the edge of the picture they fold back in, a little dimmer each time.</td>
+</tr>
+<tr>
+<td><strong>Copy turn (°)</strong></td>
+<td>How much each copy is turned compared to the one before (−45° to 45°).</td>
+</tr>
+<tr>
+<td><strong>Copy brightness</strong></td>
+<td>Brightness of each copy compared to the one before.</td>
+</tr>
+<tr>
+<td><strong>Beat spread</strong></td>
+<td>The copies spread apart on each beat.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="tracers"><summary>Tracers</summary><p>Trails: each frame leaves a fading copy behind that flows outward, turns and warps (Milkdrop-style).</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trail length (s)</strong></td>
+<td>How long trails last. They always fade fully back to black.</td>
+</tr>
+<tr>
+<td><strong>Trail zoom</strong></td>
+<td>Trails flow outward (positive) or inward (negative).</td>
+</tr>
+<tr>
+<td><strong>Trail turn</strong></td>
+<td>Trails swirl around the center.</td>
+</tr>
+<tr>
+<td><strong>Trail warp</strong></td>
+<td>Trails wobble and ripple.</td>
+</tr>
+<tr>
+<td><strong>Beat zoom</strong></td>
+<td>Trails jump outward on each beat.</td>
+</tr>
+<tr>
+<td><strong>Trail color shift</strong></td>
+<td>Trails change color as they fade.</td>
+</tr>
+<tr>
+<td><strong>Trail shape</strong></td>
+<td><strong>Even</strong>: trails move the same way everywhere. <strong>Spiral</strong>: the outer parts turn more, so trails curl like a galaxy. <strong>Ripples</strong>: trails bunch into rings that travel outward.</td>
+</tr>
+<tr>
+<td><strong>Trail shape strength</strong></td>
+<td>How strong the Spiral or Ripples is.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="color-cycling"><summary>Color cycling</summary><p>Turns every color in the finished picture around the color wheel (positive Speed: red → magenta → blue → cyan →
+green → yellow → red). Black, white and grays never change, so the black stays black. All colors turn together and
+keep roughly their spacing on the color wheel (exactly at a third or two thirds of a turn; very pure colors dim
+briefly in between). Unlike a layer's <strong>Color drift</strong> (which slides along that layer's own palette), it can show
+colors that aren't in your palettes at all.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Speed (turns/min)</strong></td>
+<td>Slow continuous turning: 1 = one full trip around the color wheel per minute (negative = the other way, 0 = only jumps).</td>
+</tr>
+<tr>
+<td><strong>Beat jump</strong></td>
+<td>An extra turn on each beat (part of a full turn), gliding there in about a tenth of a second. 0.5 = every beat flips to the opposite colors; 0.33 = steps through three color families; 0.05–0.1 = a gentle nudge in time with the music.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="beat-fade"><summary>Beat fade</summary><p>The picture flares up on each beat and fades away before the next, all the way to black. Set <strong>Applies to</strong> to
+one layer (for example <strong>Mandala only</strong> with rune shapes) to make just that layer
+pulse while the others keep running. It runs after Bloom, so the glow fades out too. When the beats stop
+(silence, a breakdown), it settles on a soft steady glow instead of a black screen.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flare on</strong></td>
+<td>Every beat, or every 2, 4 or 8 beats (the fade then stretches over that whole stretch). Steady, but not tied to the start of a bar.</td>
+</tr>
+<tr>
+<td><strong>Darkness between beats</strong></td>
+<td>1 = fully black between beats; lower leaves a faint glow.</td>
+</tr>
+<tr>
+<td><strong>Rise time (s)</strong></td>
+<td>How quickly it appears on the beat (small = a sharp hit).</td>
+</tr>
+<tr>
+<td><strong>Fade length</strong></td>
+<td>How much of the time until the next flare the fade takes (1 = darkest just as the next flare hits). It follows the tempo.</td>
+</tr>
+<tr>
+<td><strong>Glow when beats stop</strong></td>
+<td>Brightness while there are no beats.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="loudness-color"><summary>Loudness color</summary><p>Louder music = more saturated, brighter colors; quiet passages turn paler and dimmer. Saturation above 1 pushes
+colors past their normal purity, so they really pop.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Saturation when quiet / loud</strong></td>
+<td>Color strength at the quietest and loudest (0 = gray, 1 = normal, 2 = extra vivid).</td>
+</tr>
+<tr>
+<td><strong>Brightness when quiet / loud</strong></td>
+<td>Brightness at the quietest and loudest.</td>
+</tr>
+<tr>
+<td><strong>Smoothing (s)</strong></td>
+<td>How slowly it follows the loudness (higher = colors breathe instead of flicker).</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="shatter"><summary>Shatter</summary><p>The picture breaks into geometric pieces that drift apart, with black in the gaps between them. The pieces spread out
+from the pattern center, so the gaps grow toward the edges; on each beat they burst further apart and settle back.
+It comes after the trails, so the gaps stay black.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pieces</strong></td>
+<td><strong>Triangles</strong>, <strong>Triangle rings</strong> (rows of triangles around the center, pointing alternately out and in, so neighbors fit together; the middle is cut into pie slices that line up with the first row), <strong>Hexagons</strong> (a honeycomb with one hexagon on the center), or <strong>Radial shards</strong> (rings of curved pieces around a round center piece). In a preset change or Rando change the pieces drift back together into the whole picture over the first half of the transition and break apart in the new shape over the second half (the same for <strong>Mirror left ↔ right</strong>).</td>
+</tr>
+<tr>
+<td><strong>Piece size</strong></td>
+<td>How big the pieces are (a share of the screen height).</td>
+</tr>
+<tr>
+<td><strong>Spread apart</strong></td>
+<td>How far the pieces have drifted apart (0 = still touching, only the black border between them).</td>
+</tr>
+<tr>
+<td><strong>Black border</strong></td>
+<td>Black edge around every piece, so there is always a line of black between them.</td>
+</tr>
+<tr>
+<td><strong>Beat burst</strong></td>
+<td>How far the pieces jump apart on each beat.</td>
+</tr>
+<tr>
+<td><strong>Wander</strong> / <strong>Tilt</strong></td>
+<td>Each piece slowly drifts and tilts on its own. High values let pieces overlap.</td>
+</tr>
+<tr>
+<td><strong>Wander speed</strong></td>
+<td>How fast they wander and tilt.</td>
+</tr>
+<tr>
+<td><strong>Mirror left ↔ right</strong></td>
+<td>Pieces on the left move as mirror images of those on the right, so the picture stays symmetric. Rando always ticks it when it turns Shatter on (and keeps Piece size at 0.2 or below).</td>
+</tr>
+</tbody>
+</table>
+<p>It costs more graphics power than most effects (each pixel checks the nearby pieces); on the laptop's graphics card
+that's well under a millisecond per frame.</p></details>
+<details class="ref" id="lensing"><summary>Lensing</summary><p>Like light bending around a black hole in the middle of the picture (the black hole itself is invisible): whatever
+lies behind it is stretched into a bright ring, and inside the ring you see a flipped, magnified copy. It comes right
+after Shatter.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ring shape</strong></td>
+<td><strong>Circle</strong>, <strong>Oval</strong>, <strong>Triangle</strong>, <strong>Diamond</strong> or <strong>Hexagon</strong>. The ring takes this shape. In a preset change or Rando change it glides from the old shape into the new one over the transition.</td>
+</tr>
+<tr>
+<td><strong>Spin</strong></td>
+<td>Turns the ring shape around the center (positive = clockwise, negative = the other way). A circle looks the same at any angle. While it turns, the shape is no longer left ↔ right symmetric. Every preset starts with the shape straight (a triangle with a flat side at the bottom), gliding back over the transition, and turns from there.</td>
+</tr>
+<tr>
+<td><strong>Ring size</strong></td>
+<td>How big the bright ring is (a share of the screen height).</td>
+</tr>
+<tr>
+<td><strong>Swirl</strong></td>
+<td>Twists the picture round the center (then it is no longer left ↔ right symmetric).</td>
+</tr>
+<tr>
+<td><strong>Beat swell</strong> / <strong>Bass breathing</strong></td>
+<td>The ring grows on each beat and with the bass.</td>
+</tr>
+</tbody>
+</table>
+<p>Rando keeps Swirl at 0, so its looks stay symmetric.</p></details>
+<details class="ref" id="shock"><summary>Kick shockwave</summary><p>On every kick, a ring-shaped ripple races out from the pattern center to the corners and bends the
+picture as it passes, like a shock wave through glass. It only moves the picture's own light around, so black stays black. Harder kicks make
+stronger ripples. It comes right after Lensing.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strength</strong></td>
+<td>How far the ripple pushes the picture.</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td>How fast the ripple travels outward.</td>
+</tr>
+<tr>
+<td><strong>Width</strong></td>
+<td>How thick the ripple is. It also widens a little as it travels.</td>
+</tr>
+<tr>
+<td><strong>Glow</strong></td>
+<td>Lights up what's already lit where the ripple passes, towards white: a bright band racing outward. Black stays black.</td>
+</tr>
+</tbody>
+</table></details>
+<details class="ref" id="bloom"><summary>Bloom</summary><p>A soft glow around bright lines.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strength</strong></td>
+<td>How bright the glow is.</td>
+</tr>
+<tr>
+<td><strong>Radius</strong></td>
+<td>How far the glow spreads.</td>
+</tr>
+<tr>
+<td><strong>Threshold</strong></td>
+<td>Only parts brighter than this glow. Raise it if the black gets hazy.</td>
+</tr>
+<tr>
+<td><strong>Beat glow</strong></td>
+<td>Extra glow on each beat.</td>
+</tr>
+</tbody>
+</table></details>
+</section>
+<section id="help">
+  <h2>Troubleshooting</h2>
+  <details><summary>It doesn't react to the music</summary><p>Check music is playing, <b>Audio Reactivity → Testing → Test kick</b> is unticked, and the top of the <b>Audio Reactivity</b> folder says <b>🔊 Listening to: System audio</b>. Runelight hears what plays on the PC's default sound output, so if the music plays somewhere else (another sound device), make that one the default in Windows' sound settings. Turn on <b>Audio Reactivity → Testing → Show audio meter</b> to see the levels and a dot flashing on each beat.</p><p>When Runelight can't hear the computer's sound at all, a red bar at the top of the window says so, with a <b>Try again</b> button (the bar hides with H and in fullscreen, like the panel). If the sound stops by itself, Runelight tries again after a few seconds.</p></details>
+  <details><summary>On a Mac: “Runelight can't hear your Mac's sound”</summary><p>macOS only lets Runelight hear the sound once it's allowed. The first time Runelight opens, macOS asks whether Runelight may record <b>system audio</b>: choose <b>Allow</b>. (Runelight never needs to record your screen.) If you said no, use the bar's <b>Open System Settings</b> button: under <b>Privacy &amp; Security → Screen &amp; System Audio Recording</b>, turn on <b>Runelight</b> in the <b>System Audio Recording Only</b> list, then reopen Runelight. A refused permission sounds like perfect silence, so after 15 seconds of it an amber bar reminds you of this; it goes away as soon as any sound plays.</p></details>
+  <details><summary>The beat feels late or early</summary><p><b>Audio Reactivity → Beat → Timing</b>: more negative if the flash comes after the kick you hear, less negative if before. Give it a few seconds of music to lock on. Or let Runelight measure it from a phone video: <b>🎬 Set Timing from a video…</b> just above the slider.</p></details>
+  <details><summary>The black looks hazy</summary><p>Lower <b>Bloom</b> (or raise its <b>Threshold</b>), shorten <b>Tracers</b>, lower a layer's <b>Opacity</b>, or turn on <b>Hotspot guard</b>.</p></details>
+  <details><summary>It stutters</summary><p>Set <b>Display → Resolution</b> to a lower %. Turn down the heavy things first: <b>Orbits</b> (fewer particles and levels), <b>Caustics → Fine net</b>, <b>Shatter</b>, <b>Fractal zoom → Detail</b>. <b>Display → Show FPS</b> shows the frame rate.</p></details>
+  <details><summary>The phone can't connect</summary><p>The phone must be on the same Wi-Fi. Press <b>📱 Phone remote</b> in Runelight and scan its QR code again: the PC's address can change, and the QR code always has the current one. The first time, allow Runelight on <b>Private networks</b> in Windows Firewall.</p></details>
+  <details><summary>My phone presets are missing</summary><p>Presets and palettes saved on the phone are now in the normal preset and palette lists (without the old 📱 mark). An older version kept them apart; they move in by themselves the first time this version connects to the phone remote.</p></details>
+  <details><summary>Everything looks wrong after experimenting</summary><p><b>Reset → Reset all settings to defaults</b> at the bottom of the panel. Your presets and palettes stay.</p></details>
+</section>
+
+<section id="license">
+  <h2>License</h2>
+  <p>Runelight is free for <b>non-commercial use</b>, under the <b>PolyForm Noncommercial License 1.0.0</b> (the full text is in <code>LICENSE.txt</code>, in the app's <code>resources</code> folder, and at <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">polyformproject.org</a>). Use it for fun, hobby projects, study, and at charities, schools and other non-profit organizations. <b>Using it to earn money is not allowed</b>, including paid performances and shows. It comes as is, without any warranty.</p>
+  <p>Runelight includes software by others (three.js, Tweakpane, ONNX Runtime, the Beat This! beat model and more), each under its own license: see <code>THIRD-PARTY-NOTICES.txt</code> in the same folder.</p>
+</section>
+
+<section id="dev">
+  <h2>For developers</h2>
+  <details><summary>Commands and project layout</summary>
+    <p>Only needed to change Runelight's code. Using it never requires a terminal.</p>
+    <table>
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td><code>npm install</code></td><td>Downloads the libraries (once).</td></tr>
+      <tr><td><code>npm run dev</code></td><td>Development server at <code>http://localhost:5173</code>, reloading on every change.</td></tr>
+      <tr><td><code>npm run app:dev</code></td><td>Opens the app on the development server, reloading on every change.</td></tr>
+      <tr><td><code>npm run build</code></td><td>Checks the code and builds the page into <code>dist\</code>.</td></tr>
+      <tr><td><code>npm run dist</code></td><td>Builds the installer, <code>release\Runelight-Setup-&lt;version&gt;.exe</code>.</td></tr>
+    </table>
+    <table>
+      <tr><th>Where</th><th>What</th></tr>
+      <tr><td><code>src\settings\schema.ts</code></td><td>The one list of every setting; the panel and the phone are built from it.</td></tr>
+      <tr><td><code>src\settings\builtinPresets.ts</code></td><td>The built-in presets, in the default order.</td></tr>
+      <tr><td><code>src\render\layers\</code>, <code>src\render\effects\</code></td><td>The layers and the effects.</td></tr>
+      <tr><td><code>src\audio\</code></td><td>Sound, levels and the beat tracker.</td></tr>
+      <tr><td><code>src\autocycle.ts</code>, <code>src\rando.ts</code></td><td>Transitions, auto-cycle, Drift and Rando.</td></tr>
+      <tr><td><code>remote\</code></td><td>The phone remote server, the phone page and the QR code maker.</td></tr>
+      <tr><td><code>electron\</code></td><td>The app around the picture: window, system sound, sleep blocking, start at login.</td></tr>
+      <tr><td><code>CLAUDE.md</code></td><td>Technical notes on how each part works inside.</td></tr>
+    </table>
+  </details>
+</section>
+
+</main>
+<footer>Runelight · this guide lives in <code>docs\Runelight Guide.html</code> and comes with every install.</footer>
+<script>
+  // A link to a folder in "All settings" opens it.
+  function openTarget() {
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+</script>
+</body>
+</html>

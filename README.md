@@ -9,7 +9,8 @@ buttons, with a phone remote built in. It works fully offline: no account, no in
 
 ## Download
 
-**[⬇ Download the latest version](https://github.com/psychfun/runelight-releases/releases/latest)**
+**[⬇ Download the latest version](https://github.com/psychfun/runelight-releases/releases/latest)** ·
+**[📖 Read the Runelight Guide](https://psychfun.github.io/runelight-releases/)**
 
 On that page, under **Assets**:
 
@@ -36,12 +37,16 @@ On that page, under **Assets**:
 
 ### Updating
 
-Download and install the newer version the same way. Your settings, presets, palettes and playlists are kept.
+From version 4.0 on, Runelight tells you when a new version is out (you can switch this off in the panel under
+Settings → System). On Windows, **Update now** installs it; on a Mac, **Download page** opens this page. You can
+also download and install the newer version the same way as the first time. Your settings, presets, palettes and
+playlists are kept.
 
 ## Getting started
 
 Open Runelight and play some music: it reacts straight away. **F** = fullscreen, **H** = hide or show the panels.
-Press **📖 Guide** at the top of the panel for the full user guide.
+Press **📖 Guide** at the top of the panel for the full user guide, or
+**[read it online](https://psychfun.github.io/runelight-releases/)**.
 
 ## License
 
