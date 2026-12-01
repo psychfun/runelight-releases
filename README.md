@@ -10,7 +10,8 @@ buttons, with a phone remote built in. It works fully offline: no account, no in
 ## Download
 
 **[⬇ Download the latest version](https://github.com/psychfun/runelight-releases/releases/latest)** ·
-**[📖 Read the Runelight Guide](https://psychfun.github.io/runelight-releases/)**
+**[🌐 Website](https://psychfun.github.io/runelight-releases/)** ·
+**[📖 Read the Runelight Guide](https://psychfun.github.io/runelight-releases/guide/)**
 
 On that page, under **Assets**:
 
@@ -46,7 +47,7 @@ playlists are kept.
 
 Open Runelight and play some music: it reacts straight away. **F** = fullscreen, **H** = hide or show the panels.
 Press **📖 Guide** at the top of the panel for the full user guide, or
-**[read it online](https://psychfun.github.io/runelight-releases/)**.
+**[read it online](https://psychfun.github.io/runelight-releases/guide/)**.
 
 ## License
 
