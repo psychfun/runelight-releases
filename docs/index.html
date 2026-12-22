@@ -246,6 +246,8 @@
 // ── Settings ─────────────────────────────────────────────────────────────
 // The contact form's Formspree ID (the part after formspree.io/f/). Empty = the form says it isn't open yet.
 const FORMSPREE_ID = 'meagyeqa';
+// The GoatCounter site code that counts download clicks (the part before .goatcounter.com). Empty = nothing is counted.
+const GOATCOUNTER_CODE = 'runelight';
 const REPO = 'psychfun/runelight-releases';
 const RELEASES_PAGE = 'https://github.com/' + REPO + '/releases/latest';
 
@@ -315,6 +317,28 @@ fetch('https://api.github.com/repos/' + REPO + '/releases/latest')
     else if (p === 'mac' && dmgs.length === 1) { hero.href = dmgs[0].browser_download_url; hero.textContent = '⬇ Download for Mac'; }
   })
   .catch(() => { /* No answer from GitHub: the buttons keep pointing at the downloads page. */ });
+
+// ── Download counter: one anonymous count per download click (GoatCounter, no cookies) ──
+// GitHub's own download numbers can't tell the website from the app's "Update now" button (both
+// fetch the same file), so the buttons send a tiny ping of their own. It goes out in the background
+// and never holds up or changes the download; if it is blocked or fails, nothing happens.
+function countDownload(link) {
+  if (!GOATCOUNTER_CODE) return;
+  const file = decodeURIComponent(link.href.split('/').pop() || '');
+  let name;
+  if (/\.exe$/i.test(file)) name = 'download-windows';
+  else if (/\.dmg$/i.test(file)) name = 'download-mac';
+  else if (link.href.startsWith('https://github.com/')) name = 'download-page'; // GitHub's page (no direct file yet)
+  else return; // e.g. the top button before the newest version is known: it only scrolls down
+  const version = (file.match(/(\d+\.\d+\.\d+)/) || [])[1];
+  const params = new URLSearchParams({ p: version ? name + '-' + version : name, t: file || name, e: 'true' });
+  fetch('https://' + GOATCOUNTER_CODE + '.goatcounter.com/count?' + params, { mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(() => {});
+}
+for (const id of ['hero-download', 'dl-windows', 'dl-mac']) {
+  const link = document.getElementById(id);
+  link.addEventListener('click', () => countDownload(link));
+  link.addEventListener('auxclick', (e) => { if (e.button === 1) countDownload(link); }); // middle-click
+}
 
 // ── Contact form (Formspree emails each message on) ──────────────────────
 const form = document.getElementById('contact-form');
